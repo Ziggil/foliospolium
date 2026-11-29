@@ -33,6 +33,9 @@ function generateHeatmap(){
     const dailyPages = JSON.parse(localStorage.getItem('dailyPages')) || {};
     const dailyBooks = JSON.parse(localStorage.getItem('dailyBooks')) || {};
     const finishedBooks = JSON.parse(localStorage.getItem('finishedBooks')) || {};
+    const droppedCardsByDate = JSON.parse(localStorage.getItem('droppedCardsByDate')) || {};
+    const allCards = [...characterCards, ...bookCompletionCards, ...achievementCards];
+    
 
     for (let i=0; i<365; i++){
         const currentYear=new Date().getFullYear();
@@ -69,6 +72,12 @@ function generateHeatmap(){
         //инфо-окно
     day.addEventListener('click', function() {
         const dayInfoPanel = document.getElementById("day-info-panel"); 
+        const cardsForDay = droppedCardsByDate[dateString] || [];
+// Превращаем ID в названия
+const cardNames = cardsForDay.map(function(cardId) {
+    const foundCard = allCards.find(c => c.id === cardId);
+    return foundCard ? (foundCard.name || foundCard.title) : 'Неизвестная карточка';
+});
     
     // есть ли хоть какая-то информация за этот день
     if (pages > 0 || booksForDay.length > 0 || finishedForDay.length > 0) {
@@ -78,6 +87,7 @@ function generateHeatmap(){
             <p>Прочитано страниц: <strong>${pages}</strong></p>
             <p>Книги: <strong>${booksForDay.length > 0 ? booksForDay.join(', ') : 'нет'}</strong></p>
             <p>Дочитано: <strong>${finishedForDay.length > 0 ? finishedForDay.join(', ') : 'нет'}</strong></p>
+            <p>Выпавшие карточки: <strong>${cardNames.length > 0 ? cardNames.join(', ') : 'нет'}</strong></p>
         `;
         dayInfoPanel.classList.add('active'); 
     } else {
@@ -159,6 +169,7 @@ const gachaChance = Math.floor(Math.random() * 100);
 console.log("Шанс выпадения:", gachaChance); // ВРЕМЕННО
 
 let userCollectionLocal = JSON.parse(localStorage.getItem('userCollection')) || [];
+const droppedCardsByDate = JSON.parse(localStorage.getItem('droppedCardsByDate')) || {};
 
 //выдача карточек общих достижений
 achievementCards.forEach(function(achievement) {
@@ -198,17 +209,26 @@ if (gachaChance <= 40) {
     }
     
     console.log("Карточки после фильтрации:", filteredCards); // ВРЕМЕННО
-
+    
     if (filteredCards.length > 0) {
         const randomCard = filteredCards[Math.floor(Math.random() * filteredCards.length)];
         console.log("Выпала карточка:", randomCard); // ВРЕМЕННО
-        
+
         if (!userCollectionLocal.includes(randomCard.id)) {
             userCollectionLocal.push(randomCard.id);
             localStorage.setItem('userCollection', JSON.stringify(userCollectionLocal));
-            // showGachaModal(randomCard);
+            
+            // Записываем в историю дня карточку если карточка новая
+            if (!droppedCardsByDate[todayStr]) {
+                droppedCardsByDate[todayStr] = [];
+            }
+            if (!droppedCardsByDate[todayStr].includes(randomCard.id)) {
+                droppedCardsByDate[todayStr].push(randomCard.id);
+            }
+            localStorage.setItem('droppedCardsByDate', JSON.stringify(droppedCardsByDate));
         } else {
             console.log("Эта карточка уже есть в коллекции!"); // ВРЕМЕННО
+            // showGachaModal(randomCard);
         }
     }
 }
