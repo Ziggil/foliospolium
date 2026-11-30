@@ -21,6 +21,16 @@ tab_btn.forEach(function(btn) {
         if (targetID === 'view-collection') {
             renderCollection(); 
         }
+
+        if (targetID === 'view-progress' && window.innerWidth <= 768) {
+            const grid = document.getElementById('heatmap-grid');
+            if (grid) {
+                const now = new Date();
+                const startOfYear = new Date(now.getFullYear(), 0, 1);
+                const dayOfYear = Math.floor((now - startOfYear) / (1000 * 60 * 60 * 24));
+                grid.scrollTop = (grid.scrollHeight * (dayOfYear / 365)) - (grid.clientHeight / 2);
+            }
+        }
     });
 });
 
@@ -107,6 +117,18 @@ const cardNames = cardsForDay.map(function(cardId) {
         day.title = tooltipText;
         grid.appendChild(day);
     }
+
+        // === Вертикальный автоскролл к текущей дате на мобильных ===
+    if (window.innerWidth <= 768) {
+        const now = new Date();
+        const startOfYear = new Date(now.getFullYear(), 0, 1);
+        const dayOfYear = Math.floor((now - startOfYear) / (1000 * 60 * 60 * 24));
+        const scrollRatio = dayOfYear / 365;
+        
+        grid.scrollTop = (grid.scrollHeight * scrollRatio) - (grid.clientHeight / 2);
+    }
+
+
 }
 
 
@@ -309,6 +331,13 @@ function updateStats() {
         
         collectionGrid.appendChild(cardDiv);
     });
+
+    //когда юзер нажимет на кнокпу Коллекция и подгоняется отступ для прилипающих отступов
+    if (targetID === 'view-collection') {
+            renderCollection(); 
+            updateStickyFiltersOffset();
+        }
+
 }
 
 // обработчик формы дочитывания книги 
@@ -400,7 +429,17 @@ if (hellThemeBtn) {
 }
 
 
+//прилипание
+function updateStickyFiltersOffset() {
+    const tabs = document.querySelector('.tabs');
+    const filters = document.querySelector('.filters');
+    if (tabs && filters) {
+        filters.style.top = `${tabs.offsetHeight}px`;
+    }
+}
 
+window.addEventListener('resize', updateStickyFiltersOffset);
+updateStickyFiltersOffset();
 
 
 // Запуск при загрузке
@@ -409,3 +448,5 @@ populateFinishSelect();
 populateBookSelects();
 generateHeatmap();
 renderCollection();
+
+
