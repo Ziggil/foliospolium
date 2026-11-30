@@ -347,8 +347,8 @@ main {
 }
 
 .card-item.common { 
-    border-color: #64748b; 
-    box-shadow: 0 0 10px rgba(100, 116, 139, 0.2);
+    border-color: #0d6efd; 
+    box-shadow: 0 0 10px rgba(13, 110, 253, 0.3);
 }
 .card-item.epic { 
     border-color: var(--purple); 
@@ -597,7 +597,43 @@ body.hell-theme #view-progress {
 }
 
 
+.filter-btn[data-rarity="common"]:hover,
+.filter-btn[data-rarity="common"].active {
+    background-color: #0d6efd; 
+    border-color: #0d6efd;
+    color: #fff;
+}
 
+
+.filter-btn[data-rarity="epic"]:hover,
+.filter-btn[data-rarity="epic"].active {
+    background-color: var(--purple);
+    border-color: var(--purple);
+    color: #fff;
+}
+
+
+.filter-btn[data-rarity="legendary"]:hover,
+.filter-btn[data-rarity="legendary"].active {
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: #000;
+}
+
+
+.filter-btn[data-rarity="achievement"]:hover,
+.filter-btn[data-rarity="achievement"].active {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+}
+
+
+.filter-btn[data-rarity="all"].active {
+    background-color: var(--text-main);
+    border-color: var(--text-main);
+    color: #000;
+}
 
 
 /* Адаптив */

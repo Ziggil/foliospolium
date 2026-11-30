@@ -307,38 +307,60 @@ function updateStats() {
 }
 
 
-    // рендерим карточки
-    function renderCollection() {
-        const collectionGrid = document.getElementById('collection-grid');
-        if (!collectionGrid) return;
-        
-        collectionGrid.innerHTML = '';
-        const allCards = [...characterCards, ...bookCompletionCards, ...achievementCards];
-        const userCollection = JSON.parse(localStorage.getItem('userCollection')) || [];
+// рендерим карточки
+function renderCollection() {
+    const collectionGrid = document.getElementById('collection-grid');
+    if (!collectionGrid) return;
+    
+    collectionGrid.innerHTML = '';
+    const allCards = [...characterCards, ...bookCompletionCards, ...achievementCards];
+    const userCollection = JSON.parse(localStorage.getItem('userCollection')) || [];
 
-        allCards.forEach(function(card) {
-            const isUnlocked = userCollection.includes(card.id);
-            const cardRarity = card.rarity || 'achievement';
-            
-            const cardDiv = document.createElement('div');
-            cardDiv.className = `card-item ${cardRarity} ${isUnlocked ? '' : 'locked'}`;
-            
-            cardDiv.innerHTML = `
-                <div class="card-img">${isUnlocked ? '📖' : '❓'}</div>
-                <h4>${isUnlocked ? (card.name || card.title) : '???'}</h4>
-                <p class="rarity-label">${isUnlocked ? cardRarity : 'Секрет'}</p>
-            `;
+    allCards.forEach(function(card) {
+        const isUnlocked = userCollection.includes(card.id);
+        const cardRarity = card.rarity || 'achievement';
         
+        const cardDiv = document.createElement('div');
+        
+        cardDiv.setAttribute('data-rarity', cardRarity); 
+        cardDiv.className = `card-item ${cardRarity} ${isUnlocked ? '' : 'locked'}`;
+        
+        cardDiv.innerHTML = `
+            <div class="card-img">${isUnlocked ? '📖' : '❓'}</div>
+            <h4>${isUnlocked ? (card.name || card.title) : '???'}</h4>
+            <p class="rarity-label">${isUnlocked ? cardRarity : 'Секрет'}</p>
+        `;
         collectionGrid.appendChild(cardDiv);
     });
-
-    //когда юзер нажимет на кнокпу Коллекция и подгоняется отступ для прилипающих отступов
-    if (targetID === 'view-collection') {
-            renderCollection(); 
-            updateStickyFiltersOffset();
-        }
-
 }
+
+// функция фильтрация редкости карточек(перелючение по редкости в Коллекции)
+function applyFilter(rarity) {
+    const allCards = document.querySelectorAll('.card-item');
+    allCards.forEach(function(card) {
+        if (rarity === 'all' || card.getAttribute('data-rarity') === rarity) {
+            card.style.display = 'block'; 
+        } else {
+            card.style.display = 'none'; 
+        }
+    });
+}
+
+const filterBtns = document.querySelectorAll('.filter-btn');
+filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        
+        const rarity = this.getAttribute('data-rarity');
+        applyFilter(rarity);
+    }); 
+});
+
+    
+
+
+
 
 // обработчик формы дочитывания книги 
 if (finishForm) {
@@ -440,6 +462,8 @@ function updateStickyFiltersOffset() {
 
 window.addEventListener('resize', updateStickyFiltersOffset);
 updateStickyFiltersOffset();
+
+
 
 
 // Запуск при загрузке
