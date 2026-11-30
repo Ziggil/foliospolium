@@ -283,6 +283,14 @@ main {
     }
 }
 
+.collection-container{
+    text-align: center;
+    h2{
+        margin-top: 10px;
+        margin-bottom: 15px;
+    }
+}
+
 .collection-stats {
     display: flex;
     justify-content: space-between;
@@ -304,8 +312,11 @@ main {
     top: 72px; 
     z-index: 9; 
     background-color: var(--bg-color);
-    padding: 12px 10px;
+    padding: 12px 0px;
     border-bottom: 1px solid var(--border-color);
+
+
+
 
     .filter-btn {
         background: transparent;

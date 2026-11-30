@@ -450,6 +450,7 @@ if (hellThemeBtn) {
     });
 }
 
+window.addEventListener('scroll', updateStickyFiltersOffset);
 
 //прилипание
 function updateStickyFiltersOffset() {
