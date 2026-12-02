@@ -325,11 +325,23 @@ function renderCollection() {
         cardDiv.setAttribute('data-rarity', cardRarity); 
         cardDiv.className = `card-item ${cardRarity} ${isUnlocked ? '' : 'locked'}`;
         
-        cardDiv.innerHTML = `
-            <div class="card-img">${isUnlocked ? '📖' : '❓'}</div>
-            <h4>${isUnlocked ? (card.name || card.title) : '???'}</h4>
-            <p class="rarity-label">${isUnlocked ? cardRarity : 'Секрет'}</p>
-        `;
+
+        let imgContent; 
+        if (isUnlocked && card.image && card.image.startsWith('images/')) {
+   imgContent = `<img src="${card.image}" alt="${card.name || card.title}">`;
+} else if (isUnlocked) {
+       imgContent = '📖'; 
+} else {
+      imgContent = '❓';
+      alt="Секрет"
+}
+
+cardDiv.innerHTML = `
+    <div class="card-img">${imgContent}</div>
+    <h4>${isUnlocked ? (card.name || card.title) : '???'}</h4>
+    <p class="rarity-label">${isUnlocked ? cardRarity : 'Секрет'}</p>
+`;
+
         collectionGrid.appendChild(cardDiv);
     });
 }

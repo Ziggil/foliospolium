@@ -130,7 +130,7 @@ const characterCards = [
     { id: 2036, bookId: 27, name: "Джон Сноу", rarity: "epic", image: "url_char_36" },
 
     // Ведьмак (bookId: 28)
-    { id: 2037, bookId: 28, name: "Геральт из Ривии", rarity: "legendary", image: "url_char_37" },
+    { id: 2037, bookId: 28, name: "Геральт из Ривии", rarity: "legendary", image: "images/геральт.jpg" },
     { id: 2038, bookId: 28, name: "Йеннифэр", rarity: "epic", image: "url_char_38" },
     { id: 2039, bookId: 28, name: "Лютик", rarity: "common", image: "url_char_39" },
 
