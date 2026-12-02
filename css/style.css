@@ -511,25 +511,24 @@ main {
 
 /* СВЕТЛАЯ ТЕМА */
 body.light-theme {
-    --bg-color: #f8f9fa;
+   --bg-color: #f8f9fa;
     --surface-color: #ffffff;
     --text-main: #212529;
     --text-muted: #6c757d;
     --border-color: #dee2e6;
-    --accent: #0d6efd;
-    --gold: #f59e0b;
-    --purple: #8b5cf6;
+    
 }
 
-body.light-theme .filter-btn.active {
+ .light-theme .filter-btn.active {
     background-color: #0d6efd; 
     color: #ffffff; 
     border-color: #0d6efd;
 }
 
-body.light-theme .filter-btn:hover {
+.light-theme .filter-btn[data-rarity="all"].active {
+    background-color: #0df5fd;
     border-color: #0d6efd;
-    color: #0d6efd;
+    color: #000;
 }
 
 body.light-theme .card-item.locked { background-color: #e9ecef; }
@@ -548,9 +547,7 @@ body.hell-theme {
     --surface-color: #2a0000;
     --text-main: #ff4d4d;
     --text-muted: #b30000;
-    --accent: #ff0000;
-    --gold: #ff0000;
-    --purple: #ff0000;
+    --accent: #ff0000;   
     --border-color: #4d0000;
 }
 
@@ -563,6 +560,13 @@ body.hell-theme .level-4 { background-color: #fffb05; border-color: #fffb05; box
 body.hell-theme h1 { color: rgb(255, 115, 0); }
 body.hell-theme #view-progress {
     border-color: #d8d513;
+}
+
+body.hell-theme h2{
+    color: rgb(255, 102, 0);
+}
+body.hell-theme p{
+    color: rgb(255, 102, 0)
 }
 
 
