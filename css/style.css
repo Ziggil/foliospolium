@@ -388,7 +388,7 @@ main {
 
 .card-img {
     width: 100%;
-    height: 120px;
+    height: 220px;
     background-color: #000;
     border-radius: 8px;
     margin-bottom: 10px;
@@ -769,7 +769,7 @@ body.hell-theme p{
     }
 
     .card-img {
-        height: 90px;
+        height: 150px;
         font-size: 2rem;
     }
 
