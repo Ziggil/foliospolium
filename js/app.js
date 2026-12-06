@@ -203,7 +203,7 @@ achievementCards.forEach(function(achievement) {
         // ВРЕМЕННО: 
         console.log("Выдано достижение:", achievement.title);
         
-        // showGachaModal(achievement);
+        showGachaModal(achievement);
     }
 });
 
@@ -250,7 +250,7 @@ if (gachaChance <= 40) {
             localStorage.setItem('droppedCardsByDate', JSON.stringify(droppedCardsByDate));
         } else {
             console.log("Эта карточка уже есть в коллекции!"); // ВРЕМЕННО
-            // showGachaModal(randomCard);
+            showGachaModal(randomCard);
         }
     }
 }
@@ -419,7 +419,7 @@ if (finishForm) {
             // ВРЕМЕННО: 
             console.log("Выдана карточка за прочтение:", completionCard);
             
-            // showGachaModal(completionCard); 
+            showGachaModal(completionCard); 
         } else if (completionCard) {
             console.log("Эта карточка уже есть в коллекции:", completionCard.title);
         }
@@ -477,6 +477,50 @@ window.addEventListener('resize', updateStickyFiltersOffset);
 updateStickyFiltersOffset();
 
 
+//функция выпадения карточки (Анимация)
+function showGachaModal(card) {
+    const modal = document.getElementById('gacha-modal');
+    const cardFlip = document.getElementById('card-flip');
+    const cardBack = document.getElementById('gacha-card-back');
+    const closeBtn = document.getElementById('close-modal-btn');
+
+    if (!modal) return;
+
+    // 1. Заполняем обратную сторону
+    let imgTag = '';
+    if (card.image && card.image.startsWith('images/')) {
+        imgTag = `<img src="${card.image}" alt="${card.name || card.title}">`;
+    }
+
+    cardBack.innerHTML = `
+        ${imgTag}
+        <h3>${card.name || card.title}</h3>
+        <p style="color: var(--gold); font-size: 1rem;">${(card.rarity || 'achievement').toUpperCase()}</p>
+    `;
+
+    
+
+    // 2. Сбрасываем переворот (чтобы карта была закрыта)
+    cardFlip.classList.remove('flipped');
+    closeBtn.classList.add('hidden');
+
+    // 3. Показываем модалку
+    modal.classList.remove('hidden');
+
+    // 4. Обработчик клика по карте (переворот)
+    cardFlip.onclick = function() {
+        cardFlip.classList.add('flipped');
+        // Показываем кнопку "Забрать" после переворота
+        setTimeout(() => {
+            closeBtn.classList.remove('hidden');
+        }, 800);
+    };
+
+    // 5. Обработчик закрытия модалки
+    closeBtn.onclick = function() {
+        modal.classList.add('hidden');
+    };
+}
 
 
 // Запуск при загрузке

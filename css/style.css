@@ -1,3 +1,4 @@
+/* Переменные цветов для тем */
 :root {
     --bg-color: #0f1115;
     --surface-color: #1a1d24;
@@ -9,12 +10,14 @@
     --border-color: #334155;
 }
 
+/* Сброс отступов и границ у всех элементов */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* Общие стили страницы */
 body {
     background-color: var(--bg-color);
     color: var(--text-main);
@@ -26,11 +29,13 @@ body {
     transition: background-color 0.3s, color 0.3s;
 }
 
+/* Шрифты для заголовков */
 h1, h3 {
     font-family: 'Playfair Display', serif;
     font-weight: 700;
 }
 
+/* Шапка сайта */
 header {
     text-align: center;
     padding: 30px 20px;
@@ -52,6 +57,7 @@ header {
     }
 }
 
+/* Кнопки переключения тем (светлая/тёмная/hell) */
 .theme-buttons {
     display: flex;
     justify-content: center;
@@ -82,6 +88,7 @@ header {
     border-color: var(--accent);
 }
 
+/* Вкладки навигации (SPA) */
 .tabs {
     display: flex;
     justify-content: center;
@@ -118,6 +125,7 @@ header {
     }
 }
 
+/* Основной контент */
 main {
     flex: 1;
     max-width: 1200px;
@@ -126,6 +134,7 @@ main {
     padding: 20px;
 }
 
+/* Секции (вкладки) */
 .view {
     display: none; 
     animation: fadeIn 0.4s ease forwards;
@@ -141,13 +150,13 @@ main {
     }
 }
 
+/* Анимация появления вкладки */
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: none; }
 }
 
-
-
+/* Календарь (Heatmap) */
 .heatmap-grid {
     display: grid;
     grid-template-columns: repeat(52, minmax(16px, 1fr)); 
@@ -168,24 +177,24 @@ main {
 
         &:hover {
             z-index: 2;
-         
             border-color: #0d6efd; 
             box-shadow: 0 0 8px #0d6efd;
         }
     }
-
 
     .heatmap-day:not([class*="level-"]) {
         background-color: var(--surface-color);
     }
 }
 
+/* Уровни активности в календаре */
 .level-0 { background-color: var(--surface-color); border-color: var(--border-color); }
 .level-1 { background-color: #064e3b; border-color: #065f46; }
 .level-2 { background-color: #047857; border-color: #059669; }
 .level-3 { background-color: #10b981; border-color: #34d399; }
 .level-4 { background-color: #34d399; border-color: #6ee7b7; box-shadow: 0 0 5px #34d399; }
 
+/* Легенда календаря (квадратики и текст) */
 .heatmap-legend {
     display: flex;
     justify-content: center;
@@ -193,14 +202,17 @@ main {
     gap: 5px;
     font-size: 0.8rem;
     color: var(--text-muted);
-
-    .legend-box {
-        width: 12px;
-        height: 12px;
-        border-radius: 2px;
-    }
+    margin-top: 10px;
 }
 
+/* Квадратики в легенде */
+.heatmap-legend .legend-box {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+/* Контейнер вкладки "Мой прогресс" */
 #view-progress {
     margin-top: 20px;
     padding: 30px;
@@ -209,6 +221,7 @@ main {
     border-radius: 20px;
 }
 
+/* Формы (добавление прогресса и книг) */
 .form-container {
     background-color: var(--surface-color);
     padding: 30px;
@@ -252,6 +265,7 @@ main {
     }
 }
 
+/* Кнопки (основная и успех) */
 .btn-primary, 
 .btn-success {
     width: 100%;
@@ -283,6 +297,7 @@ main {
     }
 }
 
+/* Контейнер вкладки "Коллекция" */
 .collection-container{
     text-align: center;
     h2{
@@ -291,6 +306,7 @@ main {
     }
 }
 
+/* Статистика коллекции (страницы, карточки) */
 .collection-stats {
     display: flex;
     justify-content: space-between;
@@ -302,6 +318,7 @@ main {
     font-weight: bold;
 }
 
+/* Фильтры по редкости */
 .filters {
     display: flex;
     gap: 10px;
@@ -314,9 +331,6 @@ main {
     background-color: var(--bg-color);
     padding: 12px 0px;
     border-bottom: 1px solid var(--border-color);
-
-
-
 
     .filter-btn {
         background: transparent;
@@ -340,13 +354,14 @@ main {
     }
 }
 
-
+/* Сетка карточек */
 .collection-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     gap: 20px;
 }
 
+/* Сама карточка */
 .card-item {
     background-color: var(--surface-color);
     border-radius: 12px;
@@ -357,6 +372,7 @@ main {
     transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
 }
 
+/* Рамки и свечение для редкостей */
 .card-item.common { 
     border-color: #0d6efd; 
     box-shadow: 0 0 10px rgba(13, 110, 253, 0.3);
@@ -373,10 +389,14 @@ main {
     border-color: var(--accent);
     box-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
 }
+
+/* Эффект при наведении на открытую карточку */
 .card-item:not(.locked):hover {
     transform: translateY(-5px) scale(1.02);
     box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
 }
+
+/* Стили для закрытой карточки */
 .card-item.locked {
     background-color: #000; 
 }
@@ -386,6 +406,7 @@ main {
     opacity: 0.2;
 }
 
+/* Место под картинку в коллекции */
 .card-img {
     width: 100%;
     height: 220px;
@@ -400,18 +421,21 @@ main {
     transition: opacity 0.3s;
 }
 
+/* Картинка внутри коллекции */
 .card-img img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover; 
-        object-position: top center;
-        border-radius: 8px; 
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    object-position: top center;
+    border-radius: 8px; 
 }
 
 .card-item:not(.locked) .card-img {
     background: linear-gradient(135deg, var(--surface-color), var(--bg-color));
     color: var(--text-main);
 }
+
+/* Текст карточки в коллекции */
 .card-item h4 {
     font-size: 1rem;
     margin-bottom: 5px;
@@ -425,6 +449,7 @@ main {
     transition: opacity 0.3s;
 }
 
+/* Модальное окно (Gacha) */
 .modal {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
@@ -455,17 +480,20 @@ main {
             margin-bottom: 20px;
         }
 
+        /* Контейнер для 3D-переворота карточки */
         .card-flip-container {
             perspective: 1000px;
-            width: 200px;
-            height: 280px;
+            width: 180px;  
+            height: 320px; 
             margin: 0 auto 20px;
             cursor: pointer;
 
+            /* Когда карточка перевёрнута */
             &.flipped .card-flipper {
                 transform: rotateY(180deg);
             }
 
+            /* Внутренняя часть, которая вращается */
             .card-flipper {
                 position: relative;
                 width: 100%;
@@ -474,6 +502,7 @@ main {
                 transform-style: preserve-3d;
             }
 
+            /* Общие стили для передней и задней стороны */
             .card-front, 
             .card-back {
                 position: absolute;
@@ -483,19 +512,33 @@ main {
                 border-radius: 12px;
                 display: flex;
                 flex-direction: column;
-                justify-content: center;
+                justify-content: flex-start;
                 align-items: center;
-                padding: 20px;
+                padding: 0; 
+                overflow: hidden;
             }
 
+            /* Картинка внутри модалки */
+            .card-back img {
+                width: 100%;
+                height: 220px; 
+                object-fit: cover;
+                object-position: top center;
+                border-radius: 0;
+                margin-bottom: 10px;
+            }
+
+            /* Передняя сторона (рубашка карточки) */
             .card-front {
                 background: linear-gradient(135deg, var(--surface-color), var(--bg-color));
                 border: 2px solid var(--accent);
                 color: var(--accent);
                 font-weight: bold;
                 font-size: 1.2rem;
+                justify-content: center; 
             }
 
+            /* Задняя сторона (лицо карточки) */
             .card-back {
                 background-color: #000;
                 border: 2px solid var(--gold);
@@ -505,30 +548,38 @@ main {
 
                 h3 {
                     color: var(--gold);
-                    margin-bottom: 10px;
-                    font-size: 1.4rem;
+                    margin: 5px 0;
+                    font-size: 1.1rem; 
                     text-shadow: 0 2px 4px #000;
+                    padding: 0 10px;
+                }
+                p {
+                    color: var(--gold);
+                    font-size: 0.8rem;
+                    margin-bottom: 10px;
                 }
             }
         }
     }
 }
 
-.hidden {
-    display: none !important;
+/* Утилитарный класс для скрытия элементов */
+.modal.hidden,
+button.hidden {
+    display: none;
 }
 
 /* СВЕТЛАЯ ТЕМА */
 body.light-theme {
-   --bg-color: #f8f9fa;
+    --bg-color: #f8f9fa;
     --surface-color: #ffffff;
     --text-main: #212529;
     --text-muted: #6c757d;
     --border-color: #dee2e6;
-    
 }
 
- .light-theme .filter-btn.active {
+/* Переопределение фильтров для светлой темы */
+.light-theme .filter-btn.active {
     background-color: #0d6efd; 
     color: #ffffff; 
     border-color: #0d6efd;
@@ -540,6 +591,7 @@ body.light-theme {
     color: #000;
 }
 
+/* Переопределение карточек и модалки для светлой темы */
 body.light-theme .card-item.locked { background-color: #e9ecef; }
 body.light-theme .card-item:not(.locked) .card-img { background: #e9ecef; }
 body.light-theme .modal { background-color: rgba(255, 255, 255, 0.85); }
@@ -560,6 +612,7 @@ body.hell-theme {
     --border-color: #4d0000;
 }
 
+/* Переопределение элементов для темы Hell */
 body.hell-theme .card-item.locked { background-color: #000; }
 body.hell-theme .card-back { background-color: #000; }
 body.hell-theme .level-1 { background-color: #525115; border-color: #b1ae09; }
@@ -567,17 +620,9 @@ body.hell-theme .level-2 { background-color: #868533; border-color: #d3d00e; }
 body.hell-theme .level-3 { background-color: #d1ce1d; border-color: #e6e210; }
 body.hell-theme .level-4 { background-color: #fffb05; border-color: #fffb05; box-shadow: 0 0 5px #ff0000; }
 body.hell-theme h1 { color: rgb(255, 115, 0); }
-body.hell-theme #view-progress {
-    border-color: #d8d513;
-}
-
-body.hell-theme h2{
-    color: rgb(255, 102, 0);
-}
-body.hell-theme p{
-    color: rgb(255, 102, 0)
-}
-
+body.hell-theme #view-progress { border-color: #d8d513; }
+body.hell-theme h2 { color: rgb(255, 102, 0); }
+body.hell-theme p { color: rgb(255, 102, 0); }
 
 /* Инфо-панель для календаря */
 .day-info-panel {
@@ -620,14 +665,13 @@ body.hell-theme p{
     font-style: italic;
 }
 
-
+/* Цвета кнопок фильтрации по редкости */
 .filter-btn[data-rarity="common"]:hover,
 .filter-btn[data-rarity="common"].active {
     background-color: #0d6efd; 
     border-color: #0d6efd;
     color: #fff;
 }
-
 
 .filter-btn[data-rarity="epic"]:hover,
 .filter-btn[data-rarity="epic"].active {
@@ -636,14 +680,12 @@ body.hell-theme p{
     color: #fff;
 }
 
-
 .filter-btn[data-rarity="legendary"]:hover,
 .filter-btn[data-rarity="legendary"].active {
     background-color: var(--gold);
     border-color: var(--gold);
     color: #000;
 }
-
 
 .filter-btn[data-rarity="achievement"]:hover,
 .filter-btn[data-rarity="achievement"].active {
@@ -652,15 +694,13 @@ body.hell-theme p{
     color: #000;
 }
 
-
 .filter-btn[data-rarity="all"].active {
     background-color: var(--text-main);
     border-color: var(--text-main);
     color: #000;
 }
 
-
-/* Адаптив */
+/* --- АДАПТИВ --- */
 
 /* Планшеты и небольшие экраны (до 768px) */
 @media (max-width: 768px) {
@@ -672,7 +712,7 @@ body.hell-theme p{
         font-size: 2rem;
     }
 
-    /* Вкладки навигации: перенос строк, чтобы кнопки не вылезали по бокам */
+    /* Вкладки навигации */
     .tabs {
         padding: 10px;
         gap: 8px;
@@ -689,7 +729,6 @@ body.hell-theme p{
     main {
         padding: 15px;
         width: 100%;
-
     }
 
     #view-progress {
@@ -697,7 +736,7 @@ body.hell-theme p{
         border-width: 3px;
     }
 
-    /* Вертикальный календарь (14 колонок по ширине экрана) */
+    /* Вертикальный календарь */
     .heatmap-grid {
         grid-template-columns: repeat(14, 1fr);
         gap: 4px;
@@ -721,6 +760,7 @@ body.hell-theme p{
         grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
         gap: 12px;
     }
+    
     .filters {
         top: 58px;
         flex-wrap: wrap;
@@ -734,7 +774,6 @@ body.hell-theme p{
         padding: 5px 10px;
         font-size: 0.85rem;
     }
-
 }
 
 /* Смартфоны (до 480px) */
@@ -753,7 +792,6 @@ body.hell-theme p{
         padding: 5px 10px;
     }
 
-    /* На узких экранах делаем 10 квадратиков в ряд, чтобы они были крупнее */
     .heatmap-grid {
         grid-template-columns: repeat(10, 1fr);
         gap: 4px;
@@ -773,8 +811,6 @@ body.hell-theme p{
         font-size: 2rem;
     }
 
-
-
     .card-item h4 {
         font-size: 0.9rem;
     }
@@ -784,13 +820,53 @@ body.hell-theme p{
         padding: 20px 15px;
     }
 
+    /* Уменьшенный размер карточки в модалке для мобильных */
     .modal .modal-content .card-flip-container {
-        width: 170px;
-        height: 240px;
+        width: 160px;
+        height: 280px;
+    }
+    .modal .modal-content .card-back img {
+        height: 180px; 
     }
 
     .form-group select,
     .form-group input {
         font-size: 16px;
     }
+}
+
+/* --- АНИМАЦИИ --- */
+
+/* Затемнение фона модалки */
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Вылет карточки */
+@keyframes cardFlyIn {
+    0% { transform: scale(0.5) translateY(100px); opacity: 0; }
+    60% { transform: scale(1.05) translateY(-10px); opacity: 1; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Пульсация карты (пока не перевёрнута) */
+@keyframes cardPulse {
+    0% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(251, 191, 36, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0); }
+}
+
+/* Применение анимаций */
+.modal:not(.hidden) {
+    animation: modalFadeIn 0.4s ease forwards;
+}
+
+.modal:not(.hidden) .modal-content {
+    animation: cardFlyIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Отключение пульсации после переворота */
+.card-flip-container.flipped .card-front {
+    animation: none;
 }
