@@ -107,10 +107,10 @@ const characterCards = [
     { id: 2020, bookId: 22, name: "Китиара Ут-Матар", rarity: "legendary", image: "images/Китиара Ут-Матар.png" },
 
     // Дюна (bookId: 23)
-    { id: 2021, bookId: 23, name: "Пол Атрейдес", rarity: "legendary", image: "url_char_21" },
-    { id: 2022, bookId: 23, name: "Барон Харконнен", rarity: "epic", image: "url_char_22" },
-    { id: 2023, bookId: 23, name: "Чани", rarity: "common", image: "url_char_23" },
-    { id: 2023, bookId: 23, name: "Лето II Атрейдес", rarity: "epic", image: "url_char_23" },
+    { id: 2021, bookId: 23, name: "Пол Атрейдес", rarity: "legendary", image: "images/Пол Атрейдес.jpg" },
+    { id: 2022, bookId: 23, name: "Барон Харконнен", rarity: "epic", image: "images/Барон Харконен.png" },
+    { id: 2023, bookId: 23, name: "Чани", rarity: "common", image: "images/Чани.jpg" },
+    { id: 2023, bookId: 23, name: "Лето II Атрейдес", rarity: "epic", image: "images/Лето_II_Атрейдес.png" },
 
     // Автостопом по Галактике (bookId: 24)
     { id: 2024, bookId: 24, name: "Форд Префект", rarity: "epic", image: "url_char_24" },
