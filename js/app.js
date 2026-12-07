@@ -251,6 +251,7 @@ if (gachaChance <= 40) {
                 droppedCardsByDate[todayStr].push(randomCard.id);
             }
             localStorage.setItem('droppedCardsByDate', JSON.stringify(droppedCardsByDate));
+            showGachaModal(randomCard);
         } else {
 
             showGachaModal(randomCard);
