@@ -1,3 +1,16 @@
+
+
+const addForm = document.getElementById('add-progress-form');
+const bookInput = document.getElementById('book-input');
+const booksDatalist = document.getElementById('books-list');
+const pagesInput = document.getElementById('pages-input');
+
+const finishForm = document.getElementById('finish-book-form');
+const finishBookInput = document.getElementById('finish-book-input');
+const finishBooksDatalist = document.getElementById('finish-books-list');
+
+
+
 // переключение вкладок SPA
 const tab_btn=document.querySelectorAll(".tab-btn")
 const views=document.querySelectorAll(".view")
@@ -132,23 +145,27 @@ const cardNames = cardsForDay.map(function(cardId) {
 }
 
 
+
+
 // обработчик формы добавления прогресса
-const addForm = document.getElementById('add-progress-form');
-const bookSelect = document.getElementById('book-select');
-const pagesInput = document.getElementById('pages-input');
 
 if (addForm) {
     addForm.addEventListener('submit', function(e) {
         e.preventDefault();
         
-        const bookId = bookSelect.value;
+        const enteredTitle = bookInput.value.trim();
+        const selectedBook = booksData.find(b => b.title.toLowerCase() === enteredTitle.toLowerCase());
         const pages = parseInt(pagesInput.value);
+        const finishForm = document.getElementById('finish-book-form');
 
-        if (!bookId || isNaN(pages) || pages <= 0) {
-            alert('Выберите книгу и введите корректное количество страниц!');
+        if (!selectedBook || isNaN(pages) || pages <= 0) {
+            alert('Выберите книгу из списка и введите корректное количество страниц!');
             return;
         }
         
+        const bookId = selectedBook.id;
+        const bookTitle = selectedBook.title;
+
         const today = new Date();
         const year = today.getFullYear();
         const month = String(today.getMonth() + 1).padStart(2, '0');
@@ -156,39 +173,29 @@ if (addForm) {
         const todayStr = `${year}-${month}-${day}`;
         
         let dailyPages = JSON.parse(localStorage.getItem('dailyPages')) || {};
-        
-        if (dailyPages[todayStr]) {
-            dailyPages[todayStr] += pages;
-        } else {
-            dailyPages[todayStr] = pages;
-        }
+        dailyPages[todayStr] = (dailyPages[todayStr] || 0) + pages;
         localStorage.setItem('dailyPages', JSON.stringify(dailyPages));
 
-        const selectedOption = bookSelect.options[bookSelect.selectedIndex];
-        const bookTitle = bookSelect.value ? selectedOption.textContent : '';
-
-        if (bookTitle) {
-            let dailyBooks = JSON.parse(localStorage.getItem('dailyBooks')) || {};
-            if (!dailyBooks[todayStr]) {
-                dailyBooks[todayStr] = [];
-            }
-            if (!dailyBooks[todayStr].includes(bookTitle)) {
-                dailyBooks[todayStr].push(bookTitle);
-            }
-            localStorage.setItem('dailyBooks', JSON.stringify(dailyBooks));
+        let dailyBooks = JSON.parse(localStorage.getItem('dailyBooks')) || {};
+        if (!dailyBooks[todayStr]) {
+            dailyBooks[todayStr] = [];
         }
+        if (!dailyBooks[todayStr].includes(bookTitle)) {
+            dailyBooks[todayStr].push(bookTitle);
+        }
+        localStorage.setItem('dailyBooks', JSON.stringify(dailyBooks));
         
         let totalPages = parseInt(localStorage.getItem('totalPagesRead')) || 0;
         totalPages += pages;
         localStorage.setItem('totalPagesRead', totalPages);
 
         pagesInput.value = '';
+        bookInput.value = ''; // Очищаем поле книги после записи
         generateHeatmap();
         updateStats();
 
 // логика выдачи карточек персонажей, Gacha (шанс 40% при вводе страниц)
 const gachaChance = Math.floor(Math.random() * 100);
-console.log("Шанс выпадения:", gachaChance); // ВРЕМЕННО
 
 let userCollectionLocal = JSON.parse(localStorage.getItem('userCollection')) || [];
 const droppedCardsByDate = JSON.parse(localStorage.getItem('droppedCardsByDate')) || {};
@@ -200,9 +207,6 @@ achievementCards.forEach(function(achievement) {
         userCollectionLocal.push(achievement.id);
         localStorage.setItem('userCollection', JSON.stringify(userCollectionLocal));
         
-        // ВРЕМЕННО: 
-        console.log("Выдано достижение:", achievement.title);
-        
         showGachaModal(achievement);
     }
 });
@@ -211,10 +215,9 @@ if (gachaChance <= 40) {
     const characterMatch = characterCards.filter(function(char){
         return char.bookId == bookId;
     });
-    console.log("Персонажи для этой книги:", characterMatch); // ВРЕМЕННО
+
 
     const randomNumber = Math.floor(Math.random() * 100) + 1;
-    console.log("Случайное число для редкости:", randomNumber); // ВРЕМЕННО
 
     let filteredCards = [];
     
@@ -230,11 +233,11 @@ if (gachaChance <= 40) {
         filteredCards = characterMatch;
     }
     
-    console.log("Карточки после фильтрации:", filteredCards); // ВРЕМЕННО
+
     
     if (filteredCards.length > 0) {
         const randomCard = filteredCards[Math.floor(Math.random() * filteredCards.length)];
-        console.log("Выпала карточка:", randomCard); // ВРЕМЕННО
+    
 
         if (!userCollectionLocal.includes(randomCard.id)) {
             userCollectionLocal.push(randomCard.id);
@@ -249,7 +252,7 @@ if (gachaChance <= 40) {
             }
             localStorage.setItem('droppedCardsByDate', JSON.stringify(droppedCardsByDate));
         } else {
-            console.log("Эта карточка уже есть в коллекции!"); // ВРЕМЕННО
+
             showGachaModal(randomCard);
         }
     }
@@ -260,39 +263,32 @@ if (gachaChance <= 40) {
 }
 
 
+//теперь не только выпадщий список, но и поиск по названию
 
 function populateBookSelects() {
-    if (!bookSelect) return;
-    bookSelect.innerHTML = '<option value="">-- Выберите книгу --</option>';
-    const sortedBooks = [...booksData].sort(function(a, b) {
-        return a.title.localeCompare(b.title, 'ru');
-     });
+    if (!booksDatalist) return;
+    booksDatalist.innerHTML = '';
+    const sortedBooks = [...booksData].sort((a, b) => a.title.localeCompare(b.title, 'ru'));
+    
     sortedBooks.forEach(function(book) {
         const option = document.createElement('option');
-        option.value = book.id; 
-        option.textContent = book.title; 
-        bookSelect.appendChild(option);
+        option.value = book.title; 
+        booksDatalist.appendChild(option);
     });
 }
 
-
-// функция для второго списка (Дочитал книгу)
-const finishForm = document.getElementById('finish-book-form');
-const finishBookSelect = document.getElementById('finish-book-select');
-
-function populateFinishSelect(){
-    if (!finishBookSelect) return;
-    finishBookSelect.innerHTML=`<option value="">-- --</option>`;
-    const sortedBooks = [...booksData].sort(function(a, b) {
-        return a.title.localeCompare(b.title, 'ru');
-     });
-    sortedBooks.forEach(function(book){
-        const option = document.createElement('option')
-        option.value=book.id;
-        option.textContent=book.title;
-        finishBookSelect.appendChild(option)
-    })
+function populateFinishSelect() {
+    if (!finishBooksDatalist) return;
+    finishBooksDatalist.innerHTML = '';
+    const sortedBooks = [...booksData].sort((a, b) => a.title.localeCompare(b.title, 'ru'));
+    
+    sortedBooks.forEach(function(book) {
+        const option = document.createElement('option');
+        option.value = book.title;
+        finishBooksDatalist.appendChild(option);
+    });
 }
+
 
 
 // функция для вывода статистики
@@ -374,19 +370,21 @@ filterBtns.forEach(function(btn) {
 
 
 
-// обработчик формы дочитывания книги 
+// обработчик формы дочитывания книги с посиком по названию и затем выпадающим списком
 if (finishForm) {
     finishForm.addEventListener('submit', function(e) {
         e.preventDefault();
-        const bookId = finishBookSelect.value;
+        
+        const enteredTitle = finishBookInput.value.trim();
+        const selectedBook = booksData.find(b => b.title.toLowerCase() === enteredTitle.toLowerCase());
 
-        if (!bookId) {
-            alert('Выберите книгу!');
+        if (!selectedBook) {
+            alert('Выберите существующую книгу из списка!');
             return;
         }
 
-        const selectedOption = finishBookSelect.options[finishBookSelect.selectedIndex];
-        const bookTitle = selectedOption.textContent;
+        const bookId = selectedBook.id;
+        const bookTitle = selectedBook.title;
 
         const today = new Date();
         const year = today.getFullYear();
@@ -395,37 +393,25 @@ if (finishForm) {
         const todayStr = `${year}-${month}-${day}`;
 
         let finishedBooks = JSON.parse(localStorage.getItem('finishedBooks')) || {};
-
         if (!finishedBooks[todayStr]) {
             finishedBooks[todayStr] = [];
         }
         if (!finishedBooks[todayStr].includes(bookTitle)) {
             finishedBooks[todayStr].push(bookTitle);
         }
-
         localStorage.setItem('finishedBooks', JSON.stringify(finishedBooks));
 
-        // Выдача карточки за прочтение
-        const completionCard = bookCompletionCards.find(function(card) {
-            return card.bookId == bookId;
-        });
-
+        const completionCard = bookCompletionCards.find(card => card.bookId == bookId);
         let userCollectionLocal = JSON.parse(localStorage.getItem('userCollection')) || [];
 
         if (completionCard && !userCollectionLocal.includes(completionCard.id)) {
             userCollectionLocal.push(completionCard.id);
             localStorage.setItem('userCollection', JSON.stringify(userCollectionLocal));
-            
-            // ВРЕМЕННО: 
-            console.log("Выдана карточка за прочтение:", completionCard);
-            
             showGachaModal(completionCard); 
-        } else if (completionCard) {
-            console.log("Эта карточка уже есть в коллекции:", completionCard.title);
         }
 
+        finishBookInput.value = ''; // Очищаем поле
         generateHeatmap();
-        
         alert(`Книга «${bookTitle}» отмечена как прочитанная!`);
     });
 }
@@ -529,5 +515,4 @@ populateFinishSelect();
 populateBookSelects();
 generateHeatmap();
 renderCollection();
-
 

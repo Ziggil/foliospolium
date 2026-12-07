@@ -63,11 +63,9 @@
                 
                 <form id="add-progress-form">
                     <div class="form-group">
-                        <label for="book-select">Выберите книгу:</label>
-                        <select id="book-select" required>
-                            <option value="">-- Загрузка книг... --</option>
-                          
-                        </select>
+                        <label for="book-input">Выберите книгу:</label>
+                        <input type="text" id="book-input" list="books-list" placeholder="Начните вводить или выберите книгу..." autocomplete="off">
+                        <datalist id="books-list"></datalist>
                     </div>
 
                     <div class="form-group">
@@ -85,10 +83,9 @@
                     <p>Отметьте книгу как прочитанную, чтобы получить гарантированный трофей и шанс выбить карточку персонажа!</p>
                     <form id="finish-book-form">
                         <div class="form-group">
-                            <select id="finish-book-select" required>
-                                <option value="">-- Выберите книгу --</option>
-                               
-                            </select>
+                                <label for="finish-book-input">Выберите книгу:</label>
+                                <input type="text" id="finish-book-input" list="finish-books-list" placeholder="Начните вводить или выберите книгу..." autocomplete="off">
+                                <datalist id="finish-books-list"></datalist>
                         </div>
                         <button type="submit" class="btn-success">Я дочитал книгу! 🎉</button>
                     </form>
