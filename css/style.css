@@ -403,7 +403,7 @@ main {
 .card-item.locked .card-img,
 .card-item.locked h4, 
 .card-item.locked .rarity-label {
-    opacity: 0.2;
+    opacity: 0.75;
 }
 
 /* Место под картинку в коллекции */
