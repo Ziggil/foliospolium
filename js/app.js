@@ -1,4 +1,7 @@
 
+let currentFilter = 'all'; // текущий активный фильтр
+
+
 
 const addForm = document.getElementById('add-progress-form');
 const bookInput = document.getElementById('book-input');
@@ -12,27 +15,28 @@ const finishBooksDatalist = document.getElementById('finish-books-list');
 
 
 // переключение вкладок SPA
-const tab_btn=document.querySelectorAll(".tab-btn")
-const views=document.querySelectorAll(".view")
+const tab_btn = document.querySelectorAll(".tab-btn")
+const views = document.querySelectorAll(".view")
 
-tab_btn.forEach(function(btn) {
-    btn.addEventListener('click', function(e){
-        tab_btn.forEach(function(b){
+tab_btn.forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+        tab_btn.forEach(function (b) {
             b.classList.remove('active');
         });
-        views.forEach(function(v){
+        views.forEach(function (v) {
             v.classList.remove('active')
         });
         this.classList.add('active');
-        let targetID=this.getAttribute('data-target')
+        let targetID = this.getAttribute('data-target')
 
-        let targetView=document.getElementById(targetID);
-        if(targetView){
+        let targetView = document.getElementById(targetID);
+        if (targetView) {
             targetView.classList.add('active');
         }
 
         if (targetID === 'view-collection') {
-            renderCollection(); 
+            renderCollection();
+            applyFilter(currentFilter);
         }
 
         if (targetID === 'view-progress' && window.innerWidth <= 768) {
@@ -49,42 +53,42 @@ tab_btn.forEach(function(btn) {
 
 
 // генерация календаря (Heatmap)
-function generateHeatmap(){
+function generateHeatmap() {
     const grid = document.getElementById('heatmap-grid')
-    grid.innerHTML='';
+    grid.innerHTML = '';
 
     const dailyPages = JSON.parse(localStorage.getItem('dailyPages')) || {};
     const dailyBooks = JSON.parse(localStorage.getItem('dailyBooks')) || {};
     const finishedBooks = JSON.parse(localStorage.getItem('finishedBooks')) || {};
     const droppedCardsByDate = JSON.parse(localStorage.getItem('droppedCardsByDate')) || {};
     const allCards = [...characterCards, ...bookCompletionCards, ...achievementCards];
-    
 
-    for (let i=0; i<365; i++){
-        const currentYear=new Date().getFullYear();
-        const startDate=new Date(currentYear, 0,1);
-        const date=new Date(startDate)
-        date.setDate(startDate.getDate()+i)
-        
+
+    for (let i = 0; i < 365; i++) {
+        const currentYear = new Date().getFullYear();
+        const startDate = new Date(currentYear, 0, 1);
+        const date = new Date(startDate)
+        date.setDate(startDate.getDate() + i)
+
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, '0');
         const dayOfMonth = String(date.getDate()).padStart(2, '0');
         const dateString = `${year}-${month}-${dayOfMonth}`;
-        
-        const pages=dailyPages[dateString] || 0;
+
+        const pages = dailyPages[dateString] || 0;
         const booksForDay = dailyBooks[dateString] || [];
         const finishedForDay = finishedBooks[dateString] || [];
 
-        const day=document.createElement('div')
+        const day = document.createElement('div')
         day.classList.add('heatmap-day')
 
-        if (pages>0 && pages <=10){
+        if (pages > 0 && pages <= 10) {
             day.classList.add('level-1');
-        } else if (pages>10 && pages<=30){
+        } else if (pages > 10 && pages <= 30) {
             day.classList.add('level-2');
-        } else if (pages>30 && pages <=60){
+        } else if (pages > 30 && pages <= 60) {
             day.classList.add('level-3');
-        } else if (pages >60){
+        } else if (pages > 60) {
             day.classList.add('level-4');
         } else {
             day.classList.add('level-0')
@@ -93,33 +97,33 @@ function generateHeatmap(){
         let tooltipText = `${dateString}: ${pages} стр.`;
 
         //инфо-окно
-    day.addEventListener('click', function() {
-        const dayInfoPanel = document.getElementById("day-info-panel"); 
-        const cardsForDay = droppedCardsByDate[dateString] || [];
-// Превращаем ID в названия
-const cardNames = cardsForDay.map(function(cardId) {
-    const foundCard = allCards.find(c => c.id === cardId);
-    return foundCard ? (foundCard.name || foundCard.title) : 'Неизвестная карточка';
-});
-    
-    // есть ли хоть какая-то информация за этот день
-    if (pages > 0 || booksForDay.length > 0 || finishedForDay.length > 0) {
-        // Если информация есть - выводим 
-        dayInfoPanel.innerHTML = `
+        day.addEventListener('click', function () {
+            const dayInfoPanel = document.getElementById("day-info-panel");
+            const cardsForDay = droppedCardsByDate[dateString] || [];
+            // Превращаем ID в названия
+            const cardNames = cardsForDay.map(function (cardId) {
+                const foundCard = allCards.find(c => c.id === cardId);
+                return foundCard ? (foundCard.name || foundCard.title) : 'Неизвестная карточка';
+            });
+
+            // есть ли хоть какая-то информация за этот день
+            if (pages > 0 || booksForDay.length > 0 || finishedForDay.length > 0) {
+                // Если информация есть - выводим 
+                dayInfoPanel.innerHTML = `
             <h3>${dateString}</h3>
             <p>Прочитано страниц: <strong>${pages}</strong></p>
             <p>Книги: <strong>${booksForDay.length > 0 ? booksForDay.join(', ') : 'нет'}</strong></p>
             <p>Дочитано: <strong>${finishedForDay.length > 0 ? finishedForDay.join(', ') : 'нет'}</strong></p>
             <p>Выпавшие карточки: <strong>${cardNames.length > 0 ? cardNames.join(', ') : 'нет'}</strong></p>
         `;
-        dayInfoPanel.classList.add('active'); 
-    } else {
-        // Если ничего нет 
-        dayInfoPanel.innerHTML = `<h3>${dateString}</h3><p class="no-info">В этот день ничего не читалось.</p>`;
-        dayInfoPanel.classList.add('active');
-    }
-});
-        
+                dayInfoPanel.classList.add('active');
+            } else {
+                // Если ничего нет 
+                dayInfoPanel.innerHTML = `<h3>${dateString}</h3><p class="no-info">В этот день ничего не читалось.</p>`;
+                dayInfoPanel.classList.add('active');
+            }
+        });
+
         if (booksForDay.length > 0) {
             tooltipText += ` (${booksForDay.join(', ')})`;
         }
@@ -131,13 +135,13 @@ const cardNames = cardsForDay.map(function(cardId) {
         grid.appendChild(day);
     }
 
-        // === Вертикальный автоскролл к текущей дате на мобильных ===
+    // === Вертикальный автоскролл к текущей дате на мобильных ===
     if (window.innerWidth <= 768) {
         const now = new Date();
         const startOfYear = new Date(now.getFullYear(), 0, 1);
         const dayOfYear = Math.floor((now - startOfYear) / (1000 * 60 * 60 * 24));
         const scrollRatio = dayOfYear / 365;
-        
+
         grid.scrollTop = (grid.scrollHeight * scrollRatio) - (grid.clientHeight / 2);
     }
 
@@ -150,9 +154,9 @@ const cardNames = cardsForDay.map(function(cardId) {
 // обработчик формы добавления прогресса
 
 if (addForm) {
-    addForm.addEventListener('submit', function(e) {
+    addForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        
+
         const enteredTitle = bookInput.value.trim();
         const selectedBook = booksData.find(b => b.title.toLowerCase() === enteredTitle.toLowerCase());
         const pages = parseInt(pagesInput.value);
@@ -162,7 +166,7 @@ if (addForm) {
             alert('Выберите книгу из списка и введите корректное количество страниц!');
             return;
         }
-        
+
         const bookId = selectedBook.id;
         const bookTitle = selectedBook.title;
 
@@ -171,7 +175,7 @@ if (addForm) {
         const month = String(today.getMonth() + 1).padStart(2, '0');
         const day = String(today.getDate()).padStart(2, '0');
         const todayStr = `${year}-${month}-${day}`;
-        
+
         let dailyPages = JSON.parse(localStorage.getItem('dailyPages')) || {};
         dailyPages[todayStr] = (dailyPages[todayStr] || 0) + pages;
         localStorage.setItem('dailyPages', JSON.stringify(dailyPages));
@@ -184,7 +188,7 @@ if (addForm) {
             dailyBooks[todayStr].push(bookTitle);
         }
         localStorage.setItem('dailyBooks', JSON.stringify(dailyBooks));
-        
+
         let totalPages = parseInt(localStorage.getItem('totalPagesRead')) || 0;
         totalPages += pages;
         localStorage.setItem('totalPagesRead', totalPages);
@@ -194,70 +198,70 @@ if (addForm) {
         generateHeatmap();
         updateStats();
 
-// логика выдачи карточек персонажей, Gacha (шанс 40% при вводе страниц)
-const gachaChance = Math.floor(Math.random() * 100);
+        // логика выдачи карточек персонажей, Gacha (шанс 40% при вводе страниц)
+        const gachaChance = Math.floor(Math.random() * 100);
 
-let userCollectionLocal = JSON.parse(localStorage.getItem('userCollection')) || [];
-const droppedCardsByDate = JSON.parse(localStorage.getItem('droppedCardsByDate')) || {};
+        let userCollectionLocal = JSON.parse(localStorage.getItem('userCollection')) || [];
+        const droppedCardsByDate = JSON.parse(localStorage.getItem('droppedCardsByDate')) || {};
 
-//выдача карточек общих достижений
-achievementCards.forEach(function(achievement) {
+        //выдача карточек общих достижений
+        achievementCards.forEach(function (achievement) {
 
-    if (totalPages >= achievement.pagesRequired && !userCollectionLocal.includes(achievement.id)) {
-        userCollectionLocal.push(achievement.id);
-        localStorage.setItem('userCollection', JSON.stringify(userCollectionLocal));
-        
-        showGachaModal(achievement);
-    }
-});
+            if (totalPages >= achievement.pagesRequired && !userCollectionLocal.includes(achievement.id)) {
+                userCollectionLocal.push(achievement.id);
+                localStorage.setItem('userCollection', JSON.stringify(userCollectionLocal));
 
-if (gachaChance <= 40) {
-    const characterMatch = characterCards.filter(function(char){
-        return char.bookId == bookId;
-    });
-
-
-    const randomNumber = Math.floor(Math.random() * 100) + 1;
-
-    let filteredCards = [];
-    
-    if (randomNumber <= 60){
-        filteredCards = characterMatch.filter(function(char) { return char.rarity === "common"; });
-    } else if (randomNumber > 60 && randomNumber <= 90) {
-        filteredCards = characterMatch.filter(function(char) { return char.rarity === "epic"; });
-    } else if (randomNumber > 90){
-        filteredCards = characterMatch.filter(function(char) { return char.rarity === "legendary"; });
-    }
-
-    if (filteredCards.length === 0) {
-        filteredCards = characterMatch;
-    }
-    
-
-    
-    if (filteredCards.length > 0) {
-        const randomCard = filteredCards[Math.floor(Math.random() * filteredCards.length)];
-    
-
-        if (!userCollectionLocal.includes(randomCard.id)) {
-            userCollectionLocal.push(randomCard.id);
-            localStorage.setItem('userCollection', JSON.stringify(userCollectionLocal));
-            
-            // Записываем в историю дня карточку если карточка новая
-            if (!droppedCardsByDate[todayStr]) {
-                droppedCardsByDate[todayStr] = [];
+                showGachaModal(achievement);
             }
-            if (!droppedCardsByDate[todayStr].includes(randomCard.id)) {
-                droppedCardsByDate[todayStr].push(randomCard.id);
-            }
-            localStorage.setItem('droppedCardsByDate', JSON.stringify(droppedCardsByDate));
-            showGachaModal(randomCard);
-        } else {
+        });
 
-            showGachaModal(randomCard);
+        if (gachaChance <= 40) {
+            const characterMatch = characterCards.filter(function (char) {
+                return char.bookId == bookId;
+            });
+
+
+            const randomNumber = Math.floor(Math.random() * 100) + 1;
+
+            let filteredCards = [];
+
+            if (randomNumber <= 60) {
+                filteredCards = characterMatch.filter(function (char) { return char.rarity === "common"; });
+            } else if (randomNumber > 60 && randomNumber <= 90) {
+                filteredCards = characterMatch.filter(function (char) { return char.rarity === "epic"; });
+            } else if (randomNumber > 90) {
+                filteredCards = characterMatch.filter(function (char) { return char.rarity === "legendary"; });
+            }
+
+            if (filteredCards.length === 0) {
+                filteredCards = characterMatch;
+            }
+
+
+
+            if (filteredCards.length > 0) {
+                const randomCard = filteredCards[Math.floor(Math.random() * filteredCards.length)];
+
+
+                if (!userCollectionLocal.includes(randomCard.id)) {
+                    userCollectionLocal.push(randomCard.id);
+                    localStorage.setItem('userCollection', JSON.stringify(userCollectionLocal));
+
+                    // Записываем в историю дня карточку если карточка новая
+                    if (!droppedCardsByDate[todayStr]) {
+                        droppedCardsByDate[todayStr] = [];
+                    }
+                    if (!droppedCardsByDate[todayStr].includes(randomCard.id)) {
+                        droppedCardsByDate[todayStr].push(randomCard.id);
+                    }
+                    localStorage.setItem('droppedCardsByDate', JSON.stringify(droppedCardsByDate));
+                    showGachaModal(randomCard);
+                } else {
+
+                    showGachaModal(randomCard);
+                }
+            }
         }
-    }
-}
 
         alert(`Записано ${pages} страниц!`);
     });
@@ -270,10 +274,10 @@ function populateBookSelects() {
     if (!booksDatalist) return;
     booksDatalist.innerHTML = '';
     const sortedBooks = [...booksData].sort((a, b) => a.title.localeCompare(b.title, 'ru'));
-    
-    sortedBooks.forEach(function(book) {
+
+    sortedBooks.forEach(function (book) {
         const option = document.createElement('option');
-        option.value = book.title; 
+        option.value = book.title;
         booksDatalist.appendChild(option);
     });
 }
@@ -282,8 +286,8 @@ function populateFinishSelect() {
     if (!finishBooksDatalist) return;
     finishBooksDatalist.innerHTML = '';
     const sortedBooks = [...booksData].sort((a, b) => a.title.localeCompare(b.title, 'ru'));
-    
-    sortedBooks.forEach(function(book) {
+
+    sortedBooks.forEach(function (book) {
         const option = document.createElement('option');
         option.value = book.title;
         finishBooksDatalist.appendChild(option);
@@ -308,32 +312,32 @@ function updateStats() {
 function renderCollection() {
     const collectionGrid = document.getElementById('collection-grid');
     if (!collectionGrid) return;
-    
+
     collectionGrid.innerHTML = '';
     const allCards = [...characterCards, ...bookCompletionCards, ...achievementCards];
     const userCollection = JSON.parse(localStorage.getItem('userCollection')) || [];
 
-    allCards.forEach(function(card) {
+    allCards.forEach(function (card) {
         const isUnlocked = userCollection.includes(card.id);
         const cardRarity = card.rarity || 'achievement';
-        
+
         const cardDiv = document.createElement('div');
-        
-        cardDiv.setAttribute('data-rarity', cardRarity); 
+
+        cardDiv.setAttribute('data-rarity', cardRarity);
         cardDiv.className = `card-item ${cardRarity} ${isUnlocked ? '' : 'locked'}`;
-        
 
-        let imgContent; 
+
+        let imgContent;
         if (isUnlocked && card.image && card.image.startsWith('images/')) {
-   imgContent = `<img src="${card.image}" alt="${card.name || card.title}">`;
-} else if (isUnlocked) {
-       imgContent = '📖'; 
-} else {
-      imgContent = '❓';
-      alt="Секрет"
-}
+            imgContent = `<img src="${card.image}" alt="${card.name || card.title}">`;
+        } else if (isUnlocked) {
+            imgContent = '📖';
+        } else {
+            imgContent = '❓';
+            alt = "Секрет"
+        }
 
-cardDiv.innerHTML = `
+        cardDiv.innerHTML = `
     <div class="card-img">${imgContent}</div>
     <h4>${isUnlocked ? (card.name || card.title) : '???'}</h4>
     <p class="rarity-label">${isUnlocked ? cardRarity : 'Секрет'}</p>
@@ -346,36 +350,36 @@ cardDiv.innerHTML = `
 // функция фильтрация редкости карточек(перелючение по редкости в Коллекции)
 function applyFilter(rarity) {
     const allCards = document.querySelectorAll('.card-item');
-    allCards.forEach(function(card) {
+    allCards.forEach(function (card) {
         if (rarity === 'all' || card.getAttribute('data-rarity') === rarity) {
-            card.style.display = 'block'; 
+            card.style.display = 'block';
         } else {
-            card.style.display = 'none'; 
+            card.style.display = 'none';
         }
     });
 }
 
 const filterBtns = document.querySelectorAll('.filter-btn');
-filterBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
+filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
         filterBtns.forEach(b => b.classList.remove('active'));
         this.classList.add('active');
-        
-        const rarity = this.getAttribute('data-rarity');
-        applyFilter(rarity);
-    }); 
+
+        currentFilter = this.getAttribute('data-rarity');
+        applyFilter(currentFilter);
+    });
 });
 
-    
+
 
 
 
 
 // обработчик формы дочитывания книги с посиком по названию и затем выпадающим списком
 if (finishForm) {
-    finishForm.addEventListener('submit', function(e) {
+    finishForm.addEventListener('submit', function (e) {
         e.preventDefault();
-        
+
         const enteredTitle = finishBookInput.value.trim();
         const selectedBook = booksData.find(b => b.title.toLowerCase() === enteredTitle.toLowerCase());
 
@@ -408,7 +412,7 @@ if (finishForm) {
         if (completionCard && !userCollectionLocal.includes(completionCard.id)) {
             userCollectionLocal.push(completionCard.id);
             localStorage.setItem('userCollection', JSON.stringify(userCollectionLocal));
-            showGachaModal(completionCard); 
+            showGachaModal(completionCard);
         }
 
         finishBookInput.value = ''; // Очищаем поле
@@ -432,7 +436,7 @@ if (savedTheme === 'light') {
 }
 
 if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', function() {
+    themeToggleBtn.addEventListener('click', function () {
         document.body.classList.remove('hell-theme');
         if (hellThemeBtn) hellThemeBtn.classList.remove('active');
         const isLight = document.body.classList.toggle('light-theme');
@@ -441,7 +445,7 @@ if (themeToggleBtn) {
 }
 
 if (hellThemeBtn) {
-    hellThemeBtn.addEventListener('click', function() {
+    hellThemeBtn.addEventListener('click', function () {
         document.body.classList.remove('light-theme');
         const isHell = document.body.classList.toggle('hell-theme');
         hellThemeBtn.classList.toggle('active', isHell);
@@ -485,7 +489,7 @@ function showGachaModal(card) {
         <p style="color: var(--gold); font-size: 1rem;">${(card.rarity || 'achievement').toUpperCase()}</p>
     `;
 
-    
+
 
     // 2. Сбрасываем переворот (чтобы карта была закрыта)
     cardFlip.classList.remove('flipped');
@@ -495,7 +499,7 @@ function showGachaModal(card) {
     modal.classList.remove('hidden');
 
     // 4. Обработчик клика по карте (переворот)
-    cardFlip.onclick = function() {
+    cardFlip.onclick = function () {
         cardFlip.classList.add('flipped');
         // Показываем кнопку "Забрать" после переворота
         setTimeout(() => {
@@ -504,7 +508,7 @@ function showGachaModal(card) {
     };
 
     // 5. Обработчик закрытия модалки
-    closeBtn.onclick = function() {
+    closeBtn.onclick = function () {
         modal.classList.add('hidden');
     };
 }
