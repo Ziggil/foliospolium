@@ -36,7 +36,11 @@ tab_btn.forEach(function (btn) {
 
         if (targetID === 'view-collection') {
             renderCollection();
-            applyFilter(currentFilter);
+                if (currentFilter === 'read') {
+                    applyReadFilter();
+                } else {
+                    applyFilter(currentFilter);
+                }
         }
 
         if (targetID === 'view-progress' && window.innerWidth <= 768) {
@@ -322,6 +326,9 @@ function renderCollection() {
         const cardRarity = card.rarity || 'achievement';
 
         const cardDiv = document.createElement('div');
+        if (card.bookId) {
+            cardDiv.setAttribute('data-book-id', card.bookId);
+            }
 
         cardDiv.setAttribute('data-rarity', cardRarity);
         cardDiv.className = `card-item ${cardRarity} ${isUnlocked ? '' : 'locked'}`;
@@ -349,6 +356,7 @@ function renderCollection() {
 
 // функция фильтрация редкости карточек(перелючение по редкости в Коллекции)
 function applyFilter(rarity) {
+
     const allCards = document.querySelectorAll('.card-item');
     allCards.forEach(function (card) {
         if (rarity === 'all' || card.getAttribute('data-rarity') === rarity) {
@@ -365,14 +373,46 @@ filterBtns.forEach(function (btn) {
         filterBtns.forEach(b => b.classList.remove('active'));
         this.classList.add('active');
 
+        //теперь еще есть фильтр по прочитанным книгам
         currentFilter = this.getAttribute('data-rarity');
-        applyFilter(currentFilter);
+        if (currentFilter === 'read') {
+            applyReadFilter();  
+        } else {
+            applyFilter(currentFilter);
+        }
     });
 });
 
 
 
-
+// Фильтр "Прочитанные" — показывает прочитаннеы яркими а не прочитаннеы тусклыми
+function applyReadFilter() {
+    const finishedBooks = JSON.parse(localStorage.getItem('finishedBooks')) || {};
+    const finishedTitles = new Set();
+    for (const date in finishedBooks) {
+        finishedBooks[date].forEach(title => finishedTitles.add(title));
+    }
+    
+    const allCards = document.querySelectorAll('.card-item');
+    allCards.forEach(function (card) {
+        const bookId = card.getAttribute('data-book-id');
+        const book = booksData.find(b => b.id == bookId);
+        
+        if (book) {
+            // тут bookCompletionCard - все карточки книг
+            if (finishedTitles.has(book.title)) {
+                card.style.display = 'block';
+                card.classList.remove('dimmed'); // ярко
+            } else {
+                card.style.display = 'block';
+                card.classList.add('dimmed'); // тускло
+            }
+        } else {
+            // Не bookCompletionCard (персонаж/достижение) — скрыть
+            card.style.display = 'none';
+        }
+    });
+}
 
 
 // обработчик формы дочитывания книги с посиком по названию и затем выпадающим списком

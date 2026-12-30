@@ -835,6 +835,11 @@ body.hell-theme p { color: rgb(255, 102, 0); }
     }
 }
 
+.card-item.dimmed {
+    opacity: 0.4;
+    filter: grayscale(1);
+}
+
 /* --- АНИМАЦИИ --- */
 
 /* Затемнение фона модалки */
