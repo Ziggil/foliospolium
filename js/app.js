@@ -36,11 +36,11 @@ tab_btn.forEach(function (btn) {
 
         if (targetID === 'view-collection') {
             renderCollection();
-                if (currentFilter === 'read') {
-                    applyReadFilter();
-                } else {
-                    applyFilter(currentFilter);
-                }
+            if (currentFilter === 'read') {
+                applyReadFilter();
+            } else {
+                applyFilter(currentFilter);
+            }
         }
 
         if (targetID === 'view-progress' && window.innerWidth <= 768) {
@@ -328,27 +328,28 @@ function renderCollection() {
         const cardDiv = document.createElement('div');
         if (card.bookId) {
             cardDiv.setAttribute('data-book-id', card.bookId);
-            }
+        }
 
         cardDiv.setAttribute('data-rarity', cardRarity);
         cardDiv.className = `card-item ${cardRarity} ${isUnlocked ? '' : 'locked'}`;
 
 
+        const showDetails = isUnlocked || currentFilter === 'read';
+
         let imgContent;
-        if (isUnlocked && card.image && card.image.startsWith('images/')) {
+        if (showDetails && card.image && card.image.startsWith('images/')) {
             imgContent = `<img src="${card.image}" alt="${card.name || card.title}">`;
-        } else if (isUnlocked) {
+        } else if (showDetails) {
             imgContent = '📖';
         } else {
             imgContent = '❓';
-            alt = "Секрет"
         }
 
         cardDiv.innerHTML = `
-    <div class="card-img">${imgContent}</div>
-    <h4>${isUnlocked ? (card.name || card.title) : '???'}</h4>
-    <p class="rarity-label">${isUnlocked ? cardRarity : 'Секрет'}</p>
-`;
+            <div class="card-img">${imgContent}</div>
+            <h4>${showDetails ? (card.name || card.title) : '???'}</h4>
+            <p class="rarity-label">${showDetails ? cardRarity : 'Секрет'}</p>
+        `;
 
         collectionGrid.appendChild(cardDiv);
     });
@@ -376,7 +377,7 @@ filterBtns.forEach(function (btn) {
         //теперь еще есть фильтр по прочитанным книгам
         currentFilter = this.getAttribute('data-rarity');
         if (currentFilter === 'read') {
-            applyReadFilter();  
+            applyReadFilter();
         } else {
             applyFilter(currentFilter);
         }
@@ -392,23 +393,27 @@ function applyReadFilter() {
     for (const date in finishedBooks) {
         finishedBooks[date].forEach(title => finishedTitles.add(title));
     }
-    
+
     const allCards = document.querySelectorAll('.card-item');
     allCards.forEach(function (card) {
         const bookId = card.getAttribute('data-book-id');
         const book = booksData.find(b => b.id == bookId);
-        
+
         if (book) {
-            // тут bookCompletionCard - все карточки книг
+            card.style.display = 'block';
+            
+            // Обновляем название и редкость (чтобы были видны у всех карточек)
+            const titleEl = card.querySelector('h4');
+            const rarityEl = card.querySelector('.rarity-label');
+            if (titleEl) titleEl.textContent = book.title;
+            if (rarityEl) rarityEl.textContent = book.rarity || 'common';
+            
             if (finishedTitles.has(book.title)) {
-                card.style.display = 'block';
                 card.classList.remove('dimmed'); // ярко
             } else {
-                card.style.display = 'block';
                 card.classList.add('dimmed'); // тускло
             }
         } else {
-            // Не bookCompletionCard (персонаж/достижение) — скрыть
             card.style.display = 'none';
         }
     });
