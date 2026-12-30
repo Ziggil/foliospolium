@@ -356,7 +356,8 @@ function renderCollection() {
         cardDiv.innerHTML = `
             <div class="card-img">${imgContent}</div>
             <h4>${showDetails ? (card.name || card.title) : '???'}</h4>
-            <p class="rarity-label">${showDetails ? cardRarity : 'Секрет'}</p>
+            <p class="rarity-label">${cardRarity}</p>
+            <p class="secret-label">${showDetails ? '' : 'Секрет'}</p>
         `;
 
         collectionGrid.appendChild(cardDiv);
