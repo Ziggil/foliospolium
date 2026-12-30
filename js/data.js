@@ -40,7 +40,7 @@ const booksData = [
     { id: 33, title: "Тёмная башня: Стрелок", author: "Стивен Кинг", totalPages: 224, isRead: false },
     { id: 34, title: "Оно", author: "Стивен Кинг", totalPages: 1248, isRead: false },
     { id: 35, title: "Цветы для Элджернона", author: "Дэниел Киз", totalPages: 320, isRead: false },
-    { id: 36, title: "Дозоры (Ночной/Дневной/Сумеречный)", author: "Сергей Лукьяненко", totalPages: 800, isRead: false }, // Сборник
+    { id: 36, title: "Дозоры (Ночной/Дневной/Сумеречный)", author: "Сергей Лукьяненко", totalPages: 800, isRead: false },
     { id: 37, title: "Обитаемый остров", author: "Аркадий и Борис Стругацкие", totalPages: 384, isRead: false },
     { id: 38, title: "Пикник на обочине", author: "Аркадий и Борис Стругацкие", totalPages: 256, isRead: false },
     { id: 39, title: "Марсианин", author: "Энди Вейер", totalPages: 384, isRead: false },
@@ -52,13 +52,12 @@ const booksData = [
     { id: 45, title: "Шантарам", author: "Грегори Дэвид Робертс", totalPages: 864, isRead: false },
     { id: 46, title: "Марсианские хроники", author: "Рэй Брэдбери", totalPages: 320, isRead: false },
     { id: 47, title: "Вино из одуванчиков", author: "Рэй Брэдбери", totalPages: 288, isRead: false },
-    { id: 48, title: "Разрушенное королевство", author: "Стивен Эриксон", totalPages: 800, isRead: false }, // Из серии "Малазанская книга павших"
+    { id: 48, title: "Разрушенное королевство", author: "Стивен Эриксон", totalPages: 800, isRead: false },
     { id: 49, title: "Черный отряд", author: "Глен Кук", totalPages: 384, isRead: false },
     { id: 50, title: "Сказания о Конане", author: "Роберт Говард", totalPages: 400, isRead: false }
 ];
 
-// 2. КАРТОЧКИ "Я ПРОЧИТАЛ КНИГУ" (Гарантированный трофей за завершение)
-// Генерируем их автоматически на основе массива книг (по одному на каждую)
+// 2. КАРТОЧКИ "Я ПРОЧИТАЛ КНИГУ"
 const bookCompletionCards = booksData.map(book => ({
     id: 1000 + book.id,
     bookId: book.id,
@@ -67,13 +66,13 @@ const bookCompletionCards = booksData.map(book => ({
     rarity: book.totalPages > 600 ? "legendary" : (book.totalPages > 300 ? "epic" : "common")
 }));
 
-// 3. КАРТОЧКИ ПЕРСОНАЖЕЙ (Рандомный дроп из пула книги)
+// 3. КАРТОЧКИ ПЕРСОНАЖЕЙ
 const characterCards = [
     // Мастер и Маргарита (bookId: 1)
     { id: 2001, bookId: 1, name: "Кот Бегемот", rarity: "legendary", image: "images/бегемот.jpg" },
     { id: 2002, bookId: 1, name: "Воланд", rarity: "legendary", image: "images/воланд.jpg" },
     { id: 2003, bookId: 1, name: "Маргарита", rarity: "epic", image: "images/маргарита.jpg" },
-    
+
     // Война и мир (bookId: 3)
     { id: 2004, bookId: 3, name: "Андрей Болконский", rarity: "epic", image: "images/Андрей Болконский.jpg" },
     { id: 2005, bookId: 3, name: "Пьер Безухов", rarity: "common", image: "images/Пьер Безухов.jpg" },
@@ -97,20 +96,20 @@ const characterCards = [
     { id: 2015, bookId: 21, name: "Дзирт До'Урден", rarity: "legendary", image: "images/Дзирт До'Урден.jpg" },
     { id: 2016, bookId: 21, name: "Гвенвивар", rarity: "epic", image: "images/Гвенвивар.jpg" },
     { id: 2017, bookId: 21, name: "Джарлаксл", rarity: "common", image: "images/Джарлаксл.jpeg" },
-    { id: 2017, bookId: 21, name: "Ллос", rarity: "legendary", image: "images/Ллос.jpg" },
+    { id: 2057, bookId: 21, name: "Ллос", rarity: "legendary", image: "images/Ллос.jpg" },
 
     // Dragonlance (bookId: 22)
     { id: 2018, bookId: 22, name: "Тассельхоф Непоседа", rarity: "epic", image: "images/Тассельхоф Непоседа.jpeg" },
     { id: 2019, bookId: 22, name: "Рейстлин Маджере", rarity: "legendary", image: "images/Рейстлин Маджере.jpeg" },
     { id: 2020, bookId: 22, name: "Карамон Маджере", rarity: "common", image: "images/Карамон Маджере.jpeg" },
-    { id: 2020, bookId: 22, name: "Такхизис", rarity: "legendary", image: "images/Такхизис.jpg" },
-    { id: 2020, bookId: 22, name: "Китиара Ут-Матар", rarity: "legendary", image: "images/Китиара Ут-Матар.png" },
+    { id: 2058, bookId: 22, name: "Такхизис", rarity: "legendary", image: "images/Такхизис.jpg" },
+    { id: 2059, bookId: 22, name: "Китиара Ут-Матар", rarity: "legendary", image: "images/Китиара Ут-Матар.png" },
 
     // Дюна (bookId: 23)
     { id: 2021, bookId: 23, name: "Пол Атрейдес", rarity: "legendary", image: "images/Пол Атрейдес.jpg" },
     { id: 2022, bookId: 23, name: "Барон Харконнен", rarity: "epic", image: "images/Барон Харконен.png" },
     { id: 2023, bookId: 23, name: "Чани", rarity: "common", image: "images/Чани.jpg" },
-    { id: 2023, bookId: 23, name: "Лето II Атрейдес", rarity: "epic", image: "images/Лето_II_Атрейдес.png" },
+    { id: 2060, bookId: 23, name: "Лето II Атрейдес", rarity: "epic", image: "images/Лето_II_Атрейдес.png" },
 
     // Автостопом по Галактике (bookId: 24)
     { id: 2024, bookId: 24, name: "Форд Префект", rarity: "epic", image: "url_char_24" },
@@ -172,7 +171,7 @@ const characterCards = [
     { id: 2056, bookId: 38, name: "Барбридж", rarity: "common", image: "url_char_56" }
 ];
 
-// 4. КАРТОЧКИ ДОСТИЖЕНИЙ (за объем прочитанных страниц)
+// 4. КАРТОЧКИ ДОСТИЖЕНИЙ
 const achievementCards = [
     { id: 3001, title: "Первый шаг", desc: "Прочитано 100 страниц", pagesRequired: 100, image: "url_ach_1" },
     { id: 3002, title: "Книжный червь", desc: "Прочитано 500 страниц", pagesRequired: 500, image: "url_ach_2" },
