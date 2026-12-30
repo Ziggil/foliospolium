@@ -311,6 +311,7 @@ function updateStats() {
 
 }
 
+// TODO: исправить редкость карточек (common вместо epic или леги) 
 
 // рендерим карточки
 function renderCollection() {
