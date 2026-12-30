@@ -69,47 +69,47 @@ const bookCompletionCards = booksData.map(book => ({
 // 3. КАРТОЧКИ ПЕРСОНАЖЕЙ
 const characterCards = [
     // Мастер и Маргарита (bookId: 1)
-    { id: 2001, bookId: 1, name: "Кот Бегемот", rarity: "legendary", image: "images/бегемот.jpg" },
-    { id: 2002, bookId: 1, name: "Воланд", rarity: "legendary", image: "images/воланд.jpg" },
-    { id: 2003, bookId: 1, name: "Маргарита", rarity: "epic", image: "images/маргарита.jpg" },
+    { id: 2001, bookId: 1, name: "Кот Бегемот", rarity: "legendary", image: "images/characters/бегемот.jpg" },
+    { id: 2002, bookId: 1, name: "Воланд", rarity: "legendary", image: "images/characters/воланд.jpg" },
+    { id: 2003, bookId: 1, name: "Маргарита", rarity: "epic", image: "images/characters/маргарита.jpg" },
 
     // Война и мир (bookId: 3)
-    { id: 2004, bookId: 3, name: "Андрей Болконский", rarity: "epic", image: "images/Андрей Болконский.jpg" },
-    { id: 2005, bookId: 3, name: "Пьер Безухов", rarity: "common", image: "images/Пьер Безухов.jpg" },
-    { id: 2006, bookId: 3, name: "Наташа Ростова", rarity: "legendary", image: "images/Наташа Ростова.jpg" },
+    { id: 2004, bookId: 3, name: "Андрей Болконский", rarity: "epic", image: "images/characters/Андрей Болконский.jpg" },
+    { id: 2005, bookId: 3, name: "Пьер Безухов", rarity: "common", image: "images/characters/Пьер Безухов.jpg" },
+    { id: 2006, bookId: 3, name: "Наташа Ростова", rarity: "legendary", image: "images/characters/Наташа Ростова.jpg" },
 
     // Портрет Дориана Грея (bookId: 4)
-    { id: 2007, bookId: 4, name: "Дориан Грей", rarity: "legendary", image: "images/Дориан Грей.jpg" },
-    { id: 2008, bookId: 4, name: "Лорд Генри", rarity: "epic", image: "images/Лорд Генри.jpg" },
-    { id: 2009, bookId: 4, name: "Бэзил Холлуорд", rarity: "common", image: "images/Бэзил Холлуорд.jpg" },
+    { id: 2007, bookId: 4, name: "Дориан Грей", rarity: "legendary", image: "images/characters/Дориан Грей.jpg" },
+    { id: 2008, bookId: 4, name: "Лорд Генри", rarity: "epic", image: "images/characters/Лорд Генри.jpg" },
+    { id: 2009, bookId: 4, name: "Бэзил Холлуорд", rarity: "common", image: "images/characters/Бэзил Холлуорд.jpg" },
 
     // 1984 (bookId: 7)
-    { id: 2010, bookId: 7, name: "Уинстон Смит", rarity: "common", image: "images/Уинстон Смит.jpg" },
-    { id: 2011, bookId: 7, name: "Большой Брат", rarity: "legendary", image: "images/Большой Брат.jpg" },
-    { id: 2012, bookId: 7, name: "Джулия", rarity: "epic", image: "images/Джулия.jpg" },
+    { id: 2010, bookId: 7, name: "Уинстон Смит", rarity: "common", image: "images/characters/Уинстон Смит.jpg" },
+    { id: 2011, bookId: 7, name: "Большой Брат", rarity: "legendary", image: "images/characters/Большой Брат.jpg" },
+    { id: 2012, bookId: 7, name: "Джулия", rarity: "epic", image: "images/characters/Джулия.jpg" },
 
     // 451° по Фаренгейту (bookId: 8)
-    { id: 2013, bookId: 8, name: "Гай Монтэг", rarity: "epic", image: "images/Гай Монтэг.jpg" },
-    { id: 2014, bookId: 8, name: "Капитан Битти", rarity: "common", image: "images/Капитан Битти.jpg" },
+    { id: 2013, bookId: 8, name: "Гай Монтэг", rarity: "epic", image: "images/characters/Гай Монтэг.jpg" },
+    { id: 2014, bookId: 8, name: "Капитан Битти", rarity: "common", image: "images/characters/Капитан Битти.jpg" },
 
     // Темный эльф (bookId: 21)
-    { id: 2015, bookId: 21, name: "Дзирт До'Урден", rarity: "legendary", image: "images/Дзирт До'Урден.jpg" },
-    { id: 2016, bookId: 21, name: "Гвенвивар", rarity: "epic", image: "images/Гвенвивар.jpg" },
-    { id: 2017, bookId: 21, name: "Джарлаксл", rarity: "common", image: "images/Джарлаксл.jpeg" },
-    { id: 2057, bookId: 21, name: "Ллос", rarity: "legendary", image: "images/Ллос.jpg" },
+    { id: 2015, bookId: 21, name: "Дзирт До'Урден", rarity: "legendary", image: "images/characters/Дзирт До'Урден.jpg" },
+    { id: 2016, bookId: 21, name: "Гвенвивар", rarity: "epic", image: "images/characters/Гвенвивар.jpg" },
+    { id: 2017, bookId: 21, name: "Джарлаксл", rarity: "common", image: "images/characters/Джарлаксл.jpeg" },
+    { id: 2057, bookId: 21, name: "Ллос", rarity: "legendary", image: "images/characters/Ллос.jpg" },
 
     // Dragonlance (bookId: 22)
-    { id: 2018, bookId: 22, name: "Тассельхоф Непоседа", rarity: "epic", image: "images/Тассельхоф Непоседа.jpeg" },
-    { id: 2019, bookId: 22, name: "Рейстлин Маджере", rarity: "legendary", image: "images/Рейстлин Маджере.jpeg" },
-    { id: 2020, bookId: 22, name: "Карамон Маджере", rarity: "common", image: "images/Карамон Маджере.jpeg" },
-    { id: 2058, bookId: 22, name: "Такхизис", rarity: "legendary", image: "images/Такхизис.jpg" },
-    { id: 2059, bookId: 22, name: "Китиара Ут-Матар", rarity: "legendary", image: "images/Китиара Ут-Матар.png" },
+    { id: 2018, bookId: 22, name: "Тассельхоф Непоседа", rarity: "epic", image: "images/characters/Тассельхоф Непоседа.jpeg" },
+    { id: 2019, bookId: 22, name: "Рейстлин Маджере", rarity: "legendary", image: "images/characters/Рейстлин Маджере.jpeg" },
+    { id: 2020, bookId: 22, name: "Карамон Маджере", rarity: "common", image: "images/characters/Карамон Маджере.jpeg" },
+    { id: 2058, bookId: 22, name: "Такхизис", rarity: "legendary", image: "images/characters/Такхизис.jpg" },
+    { id: 2059, bookId: 22, name: "Китиара Ут-Матар", rarity: "legendary", image: "images/characters/Китиара Ут-Матар.png" },
 
     // Дюна (bookId: 23)
-    { id: 2021, bookId: 23, name: "Пол Атрейдес", rarity: "legendary", image: "images/Пол Атрейдес.jpg" },
-    { id: 2022, bookId: 23, name: "Барон Харконнен", rarity: "epic", image: "images/Барон Харконен.png" },
-    { id: 2023, bookId: 23, name: "Чани", rarity: "common", image: "images/Чани.jpg" },
-    { id: 2060, bookId: 23, name: "Лето II Атрейдес", rarity: "epic", image: "images/Лето_II_Атрейдес.png" },
+    { id: 2021, bookId: 23, name: "Пол Атрейдес", rarity: "legendary", image: "images/characters/Пол Атрейдес.jpg" },
+    { id: 2022, bookId: 23, name: "Барон Харконнен", rarity: "epic", image: "images/characters/Барон Харконен.png" },
+    { id: 2023, bookId: 23, name: "Чани", rarity: "common", image: "images/characters/Чани.jpg" },
+    { id: 2060, bookId: 23, name: "Лето II Атрейдес", rarity: "epic", image: "images/characters/Лето_II_Атрейдес.png" },
 
     // Автостопом по Галактике (bookId: 24)
     { id: 2024, bookId: 24, name: "Форд Префект", rarity: "epic", image: "url_char_24" },
@@ -133,7 +133,7 @@ const characterCards = [
     { id: 2036, bookId: 27, name: "Джон Сноу", rarity: "epic", image: "url_char_36" },
 
     // Ведьмак (bookId: 28)
-    { id: 2037, bookId: 28, name: "Геральт из Ривии", rarity: "legendary", image: "images/геральт.jpg" },
+    { id: 2037, bookId: 28, name: "Геральт из Ривии", rarity: "legendary", image: "images/characters/геральт.jpg" },
     { id: 2038, bookId: 28, name: "Йеннифэр", rarity: "epic", image: "url_char_38" },
     { id: 2039, bookId: 28, name: "Лютик", rarity: "common", image: "url_char_39" },
 
