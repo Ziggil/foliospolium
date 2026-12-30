@@ -311,7 +311,7 @@ function updateStats() {
 
 }
 
-// TODO: исправить редкость карточек (common вместо epic или леги) 
+
 
 // рендерим карточки
 function renderCollection() {
@@ -331,8 +331,14 @@ function renderCollection() {
             cardDiv.setAttribute('data-book-id', card.bookId);
         }
 
+        if (card.bookId && card.title && card.title.startsWith('Прочитал:')) {
+    cardDiv.setAttribute('data-name', card.title);
+}
+
         cardDiv.setAttribute('data-rarity', cardRarity);
         cardDiv.className = `card-item ${cardRarity} ${isUnlocked ? '' : 'locked'}`;
+
+
 
 
         const showDetails = isUnlocked || currentFilter === 'read';
@@ -399,20 +405,21 @@ function applyReadFilter() {
     allCards.forEach(function (card) {
         const bookId = card.getAttribute('data-book-id');
         const book = booksData.find(b => b.id == bookId);
-
-        if (book) {
+        const cardName = card.getAttribute('data-name') || '';
+        const isBookCompletion = cardName.startsWith('Прочитал:');
+        
+        if (book && isBookCompletion) {
             card.style.display = 'block';
-            
-            // Обновляем название и редкость (чтобы были видны у всех карточек)
             const titleEl = card.querySelector('h4');
             const rarityEl = card.querySelector('.rarity-label');
-            if (titleEl) titleEl.textContent = book.title;
-            if (rarityEl) rarityEl.textContent = book.rarity || 'common';
+            const bookCard = bookCompletionCards.find(c => c.bookId == bookId);
+            if (titleEl) titleEl.textContent = cardName;
+            if (rarityEl) rarityEl.textContent = bookCard ? bookCard.rarity : 'common';
             
             if (finishedTitles.has(book.title)) {
-                card.classList.remove('dimmed'); // ярко
+                card.classList.remove('dimmed');
             } else {
-                card.classList.add('dimmed'); // тускло
+                card.classList.add('dimmed');
             }
         } else {
             card.style.display = 'none';
