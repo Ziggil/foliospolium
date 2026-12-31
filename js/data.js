@@ -123,10 +123,13 @@ const characterCards = [
     { id: 2057, bookId: 25, name: "Лорд Волан-де-Морт", rarity: "epic", image: "images/characters/Лорд_Волан_де_Морт.jpg" },
 
     // Властелин колец (bookId: 26)
-    { id: 2030, bookId: 26, name: "Фродо Бэггинс", rarity: "epic", image: "url_char_30" },
-    { id: 2031, bookId: 26, name: "Гэндальф", rarity: "legendary", image: "url_char_31" },
-    { id: 2032, bookId: 26, name: "Арагорн", rarity: "epic", image: "url_char_32" },
-    { id: 2033, bookId: 26, name: "Голлум", rarity: "common", image: "url_char_33" },
+    { id: 2030, bookId: 26, name: "Фродо Бэггинс", rarity: "epic", image: "images/characters/Фродо_Бэггинс.jpg" },
+    { id: 2031, bookId: 26, name: "Гэндальф", rarity: "legendary", image: "images/characters/Гэндальф.jpg" },
+    { id: 2032, bookId: 26, name: "Арагорн", rarity: "epic", image: "images/characters/Арагорн.jpg" },
+    { id: 2033, bookId: 26, name: "Голлум", rarity: "common", image: "images/characters/Голлум.jpg" },
+    { id: 2058, bookId: 26, name: "Гимли", rarity: "epic", image: "images/characters/Гимли.jpg" },
+    { id: 2059, bookId: 26, name: "Саурон", rarity: "epic", image: "images/characters/Саурон.jpg" },
+    { id: 2060, bookId: 26, name: "Моргорт", rarity: "legendary", image: "images/characters/Моргорт, Мелькор.jpg" },
 
     // Игра престолов (bookId: 27)
     { id: 2034, bookId: 27, name: "Тирион Ланнистер", rarity: "legendary", image: "url_char_34" },
