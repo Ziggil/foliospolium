@@ -187,3 +187,13 @@ if (!localStorage.getItem('characterCards')) localStorage.setItem('characterCard
 if (!localStorage.getItem('achievementCards')) localStorage.setItem('achievementCards', JSON.stringify(achievementCards));
 if (!localStorage.getItem('userCollection')) localStorage.setItem('userCollection', JSON.stringify([]));
 if (!localStorage.getItem('totalPagesRead')) localStorage.setItem('totalPagesRead', JSON.stringify(0));
+
+// Версия данных — при изменении data.js поднять число
+const DATA_VERSION = 2;
+if (localStorage.getItem('dataVersion') !== String(DATA_VERSION)) {
+    localStorage.setItem('characterCards', JSON.stringify(characterCards));
+    localStorage.setItem('completionCards', JSON.stringify(bookCompletionCards));
+    localStorage.setItem('achievementCards', JSON.stringify(achievementCards));
+    localStorage.setItem('books', JSON.stringify(booksData));
+    localStorage.setItem('dataVersion', String(DATA_VERSION));
+}
