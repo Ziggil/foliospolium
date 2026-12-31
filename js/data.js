@@ -66,7 +66,7 @@ const bookCompletionCards = booksData.map(book => ({
     rarity: book.totalPages > 600 ? "legendary" : (book.totalPages > 300 ? "epic" : "common")
 }));
 
-// 3. КАРТОЧКИ ПЕРСОНАЖЕЙ
+// 3. КАРТОЧКИ ПЕРСОНАЖЕЙ (id 2001–2064 подряд)
 const characterCards = [
     // Мастер и Маргарита (bookId: 1)
     { id: 2001, bookId: 1, name: "Кот Бегемот", rarity: "legendary", image: "images/characters/бегемот.jpg" },
@@ -96,83 +96,83 @@ const characterCards = [
     { id: 2015, bookId: 21, name: "Дзирт До'Урден", rarity: "legendary", image: "images/characters/Дзирт До'Урден.jpg" },
     { id: 2016, bookId: 21, name: "Гвенвивар", rarity: "epic", image: "images/characters/Гвенвивар.jpg" },
     { id: 2017, bookId: 21, name: "Джарлаксл", rarity: "common", image: "images/characters/Джарлаксл.jpeg" },
-    { id: 2057, bookId: 21, name: "Ллос", rarity: "legendary", image: "images/characters/Ллос.jpg" },
+    { id: 2018, bookId: 21, name: "Ллос", rarity: "legendary", image: "images/characters/Ллос.jpg" },
 
     // Dragonlance (bookId: 22)
-    { id: 2018, bookId: 22, name: "Тассельхоф Непоседа", rarity: "epic", image: "images/characters/Тассельхоф Непоседа.jpeg" },
-    { id: 2019, bookId: 22, name: "Рейстлин Маджере", rarity: "legendary", image: "images/characters/Рейстлин Маджере.jpeg" },
-    { id: 2020, bookId: 22, name: "Карамон Маджере", rarity: "common", image: "images/characters/Карамон Маджере.jpeg" },
-    { id: 2058, bookId: 22, name: "Такхизис", rarity: "legendary", image: "images/characters/Такхизис.jpg" },
-    { id: 2059, bookId: 22, name: "Китиара Ут-Матар", rarity: "legendary", image: "images/characters/Китиара Ут-Матар.png" },
+    { id: 2019, bookId: 22, name: "Тассельхоф Непоседа", rarity: "epic", image: "images/characters/Тассельхоф Непоседа.jpeg" },
+    { id: 2020, bookId: 22, name: "Рейстлин Маджере", rarity: "legendary", image: "images/characters/Рейстлин Маджере.jpeg" },
+    { id: 2021, bookId: 22, name: "Карамон Маджере", rarity: "common", image: "images/characters/Карамон Маджере.jpeg" },
+    { id: 2022, bookId: 22, name: "Такхизис", rarity: "legendary", image: "images/characters/Такхизис.jpg" },
+    { id: 2023, bookId: 22, name: "Китиара Ут-Матар", rarity: "legendary", image: "images/characters/Китиара Ут-Матар.png" },
 
     // Дюна (bookId: 23)
-    { id: 2021, bookId: 23, name: "Пол Атрейдес", rarity: "legendary", image: "images/characters/Пол Атрейдес.jpg" },
-    { id: 2022, bookId: 23, name: "Барон Харконнен", rarity: "epic", image: "images/characters/Барон Харконен.png" },
-    { id: 2023, bookId: 23, name: "Чани", rarity: "common", image: "images/characters/Чани.jpg" },
-    { id: 2060, bookId: 23, name: "Лето II Атрейдес", rarity: "epic", image: "images/characters/Лето_II_Атрейдес.png" },
+    { id: 2024, bookId: 23, name: "Пол Атрейдес", rarity: "legendary", image: "images/characters/Пол Атрейдес.jpg" },
+    { id: 2025, bookId: 23, name: "Барон Харконнен", rarity: "epic", image: "images/characters/Барон Харконен.png" },
+    { id: 2026, bookId: 23, name: "Чани", rarity: "common", image: "images/characters/Чани.jpg" },
+    { id: 2027, bookId: 23, name: "Лето II Атрейдес", rarity: "epic", image: "images/characters/Лето_II_Атрейдес.png" },
 
     // Автостопом по Галактике (bookId: 24)
-    { id: 2024, bookId: 24, name: "Форд Префект", rarity: "epic", image: "images/characters/форд_префект.jpeg" },
-    { id: 2025, bookId: 24, name: "Артур Дент", rarity: "common", image: "images/characters/артур_дент.jpg" },
-    { id: 2026, bookId: 24, name: "Марвин (робот)", rarity: "legendary", image: "images/characters/марвин_робот.jpg" },
+    { id: 2028, bookId: 24, name: "Форд Префект", rarity: "epic", image: "images/characters/форд_префект.jpeg" },
+    { id: 2029, bookId: 24, name: "Артур Дент", rarity: "common", image: "images/characters/артур_дент.jpg" },
+    { id: 2030, bookId: 24, name: "Марвин (робот)", rarity: "legendary", image: "images/characters/марвин_робот.jpg" },
 
     // Гарри Поттер (bookId: 25)
-    { id: 2027, bookId: 25, name: "Гарри Поттер", rarity: "epic", image: "images/characters/гарри_потер.jpg" },
-    { id: 2028, bookId: 25, name: "Гермиона Грейнджер", rarity: "legendary", image: "images/characters/Гермиона_Грейнджер.jpeg" },
-    { id: 2029, bookId: 25, name: "Рон Уизли", rarity: "common", image: "images/characters/Рон_Уизли.jpg" },
-    { id: 2057, bookId: 25, name: "Лорд Волан-де-Морт", rarity: "epic", image: "images/characters/Лорд_Волан_де_Морт.jpg" },
+    { id: 2031, bookId: 25, name: "Гарри Поттер", rarity: "epic", image: "images/characters/гарри_потер.jpg" },
+    { id: 2032, bookId: 25, name: "Гермиона Грейнджер", rarity: "legendary", image: "images/characters/Гермиона_Грейнджер.jpeg" },
+    { id: 2033, bookId: 25, name: "Рон Уизли", rarity: "common", image: "images/characters/Рон_Уизли.jpg" },
+    { id: 2034, bookId: 25, name: "Лорд Волан-де-Морт", rarity: "epic", image: "images/characters/Лорд_Волан_де_Морт.jpg" },
 
     // Властелин колец (bookId: 26)
-    { id: 2030, bookId: 26, name: "Фродо Бэггинс", rarity: "epic", image: "images/characters/Фродо_Бэггинс.jpg" },
-    { id: 2031, bookId: 26, name: "Гэндальф", rarity: "legendary", image: "images/characters/Гэндальф.jpg" },
-    { id: 2032, bookId: 26, name: "Арагорн", rarity: "epic", image: "images/characters/Арагорн.jpg" },
-    { id: 2033, bookId: 26, name: "Голлум", rarity: "common", image: "images/characters/Голлум.jpg" },
-    { id: 2058, bookId: 26, name: "Гимли", rarity: "epic", image: "images/characters/Гимли.jpg" },
-    { id: 2059, bookId: 26, name: "Саурон", rarity: "epic", image: "images/characters/Саурон.jpg" },
-    { id: 2060, bookId: 26, name: "Моргорт", rarity: "legendary", image: "images/characters/Моргорт, Мелькор.jpg" },
+    { id: 2035, bookId: 26, name: "Фродо Бэггинс", rarity: "epic", image: "images/characters/Фродо_Бэггинс.jpg" },
+    { id: 2036, bookId: 26, name: "Гэндальф", rarity: "legendary", image: "images/characters/Гэндальф.jpg" },
+    { id: 2037, bookId: 26, name: "Арагорн", rarity: "epic", image: "images/characters/Арагорн.jpg" },
+    { id: 2038, bookId: 26, name: "Голлум", rarity: "common", image: "images/characters/Голлум.jpg" },
+    { id: 2039, bookId: 26, name: "Гимли", rarity: "epic", image: "images/characters/Гимли.jpg" },
+    { id: 2040, bookId: 26, name: "Саурон", rarity: "epic", image: "images/characters/Саурон.jpg" },
+    { id: 2041, bookId: 26, name: "Моргорт", rarity: "legendary", image: "images/characters/Моргорт, Мелькор.jpg" },
 
     // Игра престолов (bookId: 27)
-    { id: 2034, bookId: 27, name: "Тирион Ланнистер", rarity: "legendary", image: "url_char_34" },
-    { id: 2035, bookId: 27, name: "Дейенерис Таргариен", rarity: "legendary", image: "url_char_35" },
-    { id: 2036, bookId: 27, name: "Джон Сноу", rarity: "epic", image: "url_char_36" },
+    { id: 2042, bookId: 27, name: "Тирион Ланнистер", rarity: "legendary", image: "url_char_34" },
+    { id: 2043, bookId: 27, name: "Дейенерис Таргариен", rarity: "legendary", image: "url_char_35" },
+    { id: 2044, bookId: 27, name: "Джон Сноу", rarity: "epic", image: "url_char_36" },
 
     // Ведьмак (bookId: 28)
-    { id: 2037, bookId: 28, name: "Геральт из Ривии", rarity: "legendary", image: "images/characters/геральт.jpg" },
-    { id: 2038, bookId: 28, name: "Йеннифэр", rarity: "epic", image: "url_char_38" },
-    { id: 2039, bookId: 28, name: "Лютик", rarity: "common", image: "url_char_39" },
+    { id: 2045, bookId: 28, name: "Геральт из Ривии", rarity: "legendary", image: "images/characters/геральт.jpg" },
+    { id: 2046, bookId: 28, name: "Йеннифэр", rarity: "epic", image: "url_char_38" },
+    { id: 2047, bookId: 28, name: "Лютик", rarity: "common", image: "url_char_39" },
 
     // Хроники Амбера (bookId: 29)
-    { id: 2040, bookId: 29, name: "Корвин", rarity: "epic", image: "url_char_40" },
-    { id: 2041, bookId: 29, name: "Оберон", rarity: "legendary", image: "url_char_41" },
+    { id: 2048, bookId: 29, name: "Корвин", rarity: "epic", image: "url_char_40" },
+    { id: 2049, bookId: 29, name: "Оберон", rarity: "legendary", image: "url_char_41" },
 
     // Основание (bookId: 30)
-    { id: 2042, bookId: 30, name: "Хари Селдон", rarity: "legendary", image: "url_char_42" },
-    { id: 2043, bookId: 30, name: "Сальвор Хардин", rarity: "common", image: "url_char_43" },
+    { id: 2050, bookId: 30, name: "Хари Селдон", rarity: "legendary", image: "url_char_42" },
+    { id: 2051, bookId: 30, name: "Сальвор Хардин", rarity: "common", image: "url_char_43" },
 
     // Метро 2033 (bookId: 31)
-    { id: 2044, bookId: 31, name: "Артём", rarity: "epic", image: "url_char_44" },
-    { id: 2045, bookId: 31, name: "Хантер", rarity: "legendary", image: "url_char_45" },
+    { id: 2052, bookId: 31, name: "Артём", rarity: "epic", image: "url_char_44" },
+    { id: 2053, bookId: 31, name: "Хантер", rarity: "legendary", image: "url_char_45" },
 
     // Ночной дозор (bookId: 32)
-    { id: 2046, bookId: 32, name: "Антон Городецкий", rarity: "epic", image: "url_char_46" },
-    { id: 2047, bookId: 32, name: "Гесер", rarity: "legendary", image: "url_char_47" },
-    { id: 2048, bookId: 32, name: "Завулон", rarity: "epic", image: "url_char_48" },
+    { id: 2054, bookId: 32, name: "Антон Городецкий", rarity: "epic", image: "url_char_46" },
+    { id: 2055, bookId: 32, name: "Гесер", rarity: "legendary", image: "url_char_47" },
+    { id: 2056, bookId: 32, name: "Завулон", rarity: "epic", image: "url_char_48" },
 
     // Тёмная башня (bookId: 33)
-    { id: 2049, bookId: 33, name: "Роланд Дискейн", rarity: "legendary", image: "url_char_49" },
-    { id: 2050, bookId: 33, name: "Человек в чёрном", rarity: "epic", image: "url_char_50" },
+    { id: 2057, bookId: 33, name: "Роланд Дискейн", rarity: "legendary", image: "url_char_49" },
+    { id: 2058, bookId: 33, name: "Человек в чёрном", rarity: "epic", image: "url_char_50" },
 
     // Оно (bookId: 34)
-    { id: 2051, bookId: 34, name: "Пеннивайз", rarity: "legendary", image: "url_char_51" },
-    { id: 2052, bookId: 34, name: "Билл Денбро", rarity: "epic", image: "url_char_52" },
+    { id: 2059, bookId: 34, name: "Пеннивайз", rarity: "legendary", image: "url_char_51" },
+    { id: 2060, bookId: 34, name: "Билл Денбро", rarity: "epic", image: "url_char_52" },
 
     // Трудно быть богом (bookId: 9)
-    { id: 2053, bookId: 9, name: "Антон (Румата)", rarity: "epic", image: "url_char_53" },
-    { id: 2054, bookId: 9, name: "Дон Рэба", rarity: "common", image: "url_char_54" },
+    { id: 2061, bookId: 9, name: "Антон (Румата)", rarity: "epic", image: "url_char_53" },
+    { id: 2062, bookId: 9, name: "Дон Рэба", rarity: "common", image: "url_char_54" },
 
     // Пикник на обочине (bookId: 38)
-    { id: 2055, bookId: 38, name: "Рэдрик Шухарт", rarity: "legendary", image: "url_char_55" },
-    { id: 2056, bookId: 38, name: "Барбридж", rarity: "common", image: "url_char_56" }
+    { id: 2063, bookId: 38, name: "Рэдрик Шухарт", rarity: "legendary", image: "url_char_55" },
+    { id: 2064, bookId: 38, name: "Барбридж", rarity: "common", image: "url_char_56" }
 ];
 
 // 4. КАРТОЧКИ ДОСТИЖЕНИЙ
@@ -193,7 +193,7 @@ if (!localStorage.getItem('userCollection')) localStorage.setItem('userCollectio
 if (!localStorage.getItem('totalPagesRead')) localStorage.setItem('totalPagesRead', JSON.stringify(0));
 
 // Версия данных — при изменении data.js поднять число
-const DATA_VERSION = 2;
+const DATA_VERSION = 4;
 if (localStorage.getItem('dataVersion') !== String(DATA_VERSION)) {
     localStorage.setItem('characterCards', JSON.stringify(characterCards));
     localStorage.setItem('completionCards', JSON.stringify(bookCompletionCards));
