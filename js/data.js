@@ -112,9 +112,9 @@ const characterCards = [
     { id: 2060, bookId: 23, name: "Лето II Атрейдес", rarity: "epic", image: "images/characters/Лето_II_Атрейдес.png" },
 
     // Автостопом по Галактике (bookId: 24)
-    { id: 2024, bookId: 24, name: "Форд Префект", rarity: "epic", image: "url_char_24" },
-    { id: 2025, bookId: 24, name: "Артур Дент", rarity: "common", image: "url_char_25" },
-    { id: 2026, bookId: 24, name: "Марвин (робот)", rarity: "legendary", image: "url_char_26" },
+    { id: 2024, bookId: 24, name: "Форд Префект", rarity: "epic", image: "images/characters/форд_префект.jpeg" },
+    { id: 2025, bookId: 24, name: "Артур Дент", rarity: "common", image: "images/characters/артур_дент.jpg" },
+    { id: 2026, bookId: 24, name: "Марвин (робот)", rarity: "legendary", image: "images/characters/марвин_робот.jpg" },
 
     // Гарри Поттер (bookId: 25)
     { id: 2027, bookId: 25, name: "Гарри Поттер", rarity: "epic", image: "url_char_27" },
