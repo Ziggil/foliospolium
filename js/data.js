@@ -120,13 +120,13 @@ const characterCards = [
     { id: 2027, bookId: 25, name: "Гарри Поттер", rarity: "epic", image: "images/characters/гарри_потер.jpg" },
     { id: 2028, bookId: 25, name: "Гермиона Грейнджер", rarity: "legendary", image: "images/characters/Гермиона_Грейнджер.jpeg" },
     { id: 2029, bookId: 25, name: "Рон Уизли", rarity: "common", image: "images/characters/Рон_Уизли.jpg" },
+    { id: 2057, bookId: 25, name: "Лорд Волан-де-Морт", rarity: "epic", image: "images/characters/Лорд_Волан_де_Морт.jpg" },
 
     // Властелин колец (bookId: 26)
     { id: 2030, bookId: 26, name: "Фродо Бэггинс", rarity: "epic", image: "url_char_30" },
     { id: 2031, bookId: 26, name: "Гэндальф", rarity: "legendary", image: "url_char_31" },
     { id: 2032, bookId: 26, name: "Арагорн", rarity: "epic", image: "url_char_32" },
     { id: 2033, bookId: 26, name: "Голлум", rarity: "common", image: "url_char_33" },
-    { id: 2058, bookId: 26, name: "Гимли", rarity: "common", image: "images/characters/Гимли.jpg" },
 
     // Игра престолов (bookId: 27)
     { id: 2034, bookId: 27, name: "Тирион Ланнистер", rarity: "legendary", image: "url_char_34" },
